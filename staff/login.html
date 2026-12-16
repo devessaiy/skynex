@@ -11,15 +11,16 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/tailwind-config.js"></script>
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/tailwind.css">
 </head>
 
-<body class="font-sans text-slate-900 dark:text-slate-100 bg-white dark:bg-neutral-900 antialiased selection:bg-skynex-dark selection:text-white">
+<body class="sx-staff font-sans text-slate-900 dark:text-slate-100 bg-white dark:bg-neutral-900 antialiased selection:bg-skynex-dark selection:text-white">
 
   <!-- Shared header & footer are injected by js/core/app.js (single source: js/components/layout.js + js/config.js) -->
   <div id="site-header"></div>
@@ -39,34 +40,34 @@
                   <span class="w-2 h-2 rounded-full bg-skynex-blue"></span>
                   <p class="text-[11px] font-bold uppercase tracking-widest text-slate-600 dark:text-slate-400">Staff Portal</p>
                 </div>
-                <h1 class="text-3xl font-bold text-skynex-dark dark:text-white tracking-tighter mb-2">Welcome back</h1>
+                <h1 class="sx-staff-title text-3xl font-bold text-skynex-dark dark:text-white tracking-tighter mb-2">Welcome back</h1>
                 <p class="text-sm text-slate-600 dark:text-slate-400 font-light mb-8">Sign in with your Skynex staff account to continue.</p>
 
                 <form data-login-form class="space-y-5">
                   <div>
-                    <label for="lg-1" class="block text-xs font-bold uppercase tracking-widest text-slate-600 dark:text-slate-400 mb-2">Email</label>
+                    <label for="lg-1" class="block text-xs font-bold uppercase tracking-widest text-skynex-bluetext dark:text-slate-400 mb-2">Email</label>
                     <div class="relative">
                       <i aria-hidden="true" class="fa-regular fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 text-sm"></i>
                       <input id="lg-1" data-login-email type="email" required autocomplete="username" placeholder="you@skynex.com"
-                        class="w-full border border-skynex-border dark:border-neutral-800 rounded-lg pl-11 pr-4 py-3 text-base text-skynex-dark dark:text-white focus:outline-none focus:border-skynex-dark transition-colors" />
+                        class="w-full border-[1.5px] border-transparent rounded-xl pl-11 pr-4 py-3 text-base text-skynex-dark dark:text-white focus:outline-none bg-[#F2F4F2] focus:bg-white focus:border-skynex-dark focus:ring-4 focus:ring-[#1F8A5B]/15 transition-colors" />
                     </div>
                   </div>
                   <div>
                     <div class="flex items-center justify-between mb-2">
-                      <label for="login-password" class="block text-xs font-bold uppercase tracking-widest text-slate-600 dark:text-slate-400">Password</label>
+                      <label for="login-password" class="block text-xs font-bold uppercase tracking-widest text-skynex-bluetext dark:text-slate-400">Password</label>
                       <button type="button" data-forgot-open class="text-xs text-skynex-bluetext dark:text-skynex-bluelight hover:text-skynex-dark dark:hover:text-white font-medium transition-colors">Forgot password?</button>
                     </div>
                     <div class="relative">
                       <i aria-hidden="true" class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-300 text-sm"></i>
                       <input id="login-password" data-login-password type="password" required autocomplete="current-password"
-                        class="w-full border border-skynex-border dark:border-neutral-800 rounded-lg pl-11 pr-4 py-3 text-base text-skynex-dark dark:text-white focus:outline-none focus:border-skynex-dark transition-colors" />
+                        class="w-full border-[1.5px] border-transparent rounded-xl pl-11 pr-4 py-3 text-base text-skynex-dark dark:text-white focus:outline-none bg-[#F2F4F2] focus:bg-white focus:border-skynex-dark focus:ring-4 focus:ring-[#1F8A5B]/15 transition-colors" />
                     </div>
                   </div>
 
                   <p data-login-error role="alert" class="text-sm text-red-600 font-medium hidden"></p>
 
                   <button type="submit" data-login-submit
-                    class="w-full bg-skynex-dark text-white font-bold uppercase tracking-widest text-xs py-4 rounded-full hover:bg-skynex-blue transition-colors">
+                    class="w-full bg-skynex-dark text-white font-semibold text-sm py-4 rounded-xl hover:bg-[#0B3D33] transition-colors">
                     Log In
                   </button>
                 </form>
@@ -87,12 +88,12 @@
             <div class="absolute inset-0 opacity-40"
               style="background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.35) 1px, transparent 0); background-size: 32px 32px;"></div>
             <div class="absolute -top-32 -right-32 w-[520px] h-[520px] rounded-full opacity-30 blur-3xl"
-              style="background: radial-gradient(circle, #1976D2, transparent 70%);"></div>
+              style="background: radial-gradient(circle, #8FE3B8, transparent 70%);"></div>
             <div class="absolute -bottom-40 -left-24 w-[480px] h-[480px] rounded-full opacity-30 blur-3xl"
-              style="background: radial-gradient(circle, #26A69A, transparent 70%);"></div>
+              style="background: radial-gradient(circle, #1F8A5B, transparent 70%);"></div>
 
             <div class="relative px-12 xl:px-16 max-w-lg">
-              <span class="text-4xl font-bold text-white tracking-tighter">Skynex</span>
+              <span class="sx-staff-title text-4xl font-bold text-white tracking-tighter">Skynex</span>
               <p class="mt-4 text-lg text-white/70 font-light leading-relaxed">
                 The internal portal for Skynex Solutions&rsquo; leadership team.
               </p>
@@ -125,10 +126,10 @@
               <form data-reset-form class="space-y-4">
                 <p class="text-sm text-slate-600 dark:text-slate-400 font-light">Enter your email and we&rsquo;ll send you a reset link.</p>
                 <input data-reset-email aria-label="Email address" type="email" required autocomplete="username" placeholder="you@company.com"
-                  class="w-full border border-skynex-border dark:border-neutral-800 rounded-lg px-4 py-3 text-base text-skynex-dark dark:text-white focus:outline-none focus:border-skynex-dark transition-colors" />
+                  class="w-full border-[1.5px] border-transparent rounded-xl px-4 py-3 text-base text-skynex-dark dark:text-white focus:outline-none bg-[#F2F4F2] focus:bg-white focus:border-skynex-dark focus:ring-4 focus:ring-[#1F8A5B]/15 transition-colors" />
                 <p data-reset-message role="status" aria-live="polite" class="text-sm text-slate-600 dark:text-slate-400 font-light hidden"></p>
                 <button type="submit"
-                  class="w-full border border-skynex-dark text-skynex-dark dark:text-white font-bold uppercase tracking-widest text-xs py-4 rounded-full hover:bg-skynex-dark hover:text-white transition-colors">
+                  class="w-full border border-skynex-dark text-skynex-dark dark:text-white font-semibold text-sm py-4 rounded-xl hover:bg-skynex-dark hover:text-white transition-colors">
                   Send Reset Link
                 </button>
               </form>

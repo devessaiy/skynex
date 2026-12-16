@@ -121,7 +121,7 @@
         </div>
         <p data-error role="alert" class="hidden text-sm text-red-600 dark:text-red-400"></p>
         <div class="flex gap-3">
-          <button type="button" data-preview class="flex-1 px-6 py-3 rounded-full border border-skynex-border dark:border-neutral-700 text-xs font-bold uppercase tracking-widest text-skynex-dark dark:text-white hover:border-skynex-dark transition-colors">Preview</button>
+          <button type="button" data-preview class="flex-1 px-6 py-3 rounded-xl border border-skynex-dark/30 dark:border-neutral-700 text-sm font-semibold text-skynex-dark dark:text-white hover:border-skynex-dark hover:bg-[#DDEFE8] transition-colors">Preview</button>
           <button type="submit" data-submit class="${Staff.primaryBtn} flex-1">${isEdit ? 'Save Changes' : 'Add Project'}</button>
         </div>
       </form>` });

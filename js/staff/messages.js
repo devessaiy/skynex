@@ -21,7 +21,7 @@
   function renderTabs() {
     tabsWrap.innerHTML = TABS.map(([key, label]) => {
       const count = key === 'all' ? rows.length : rows.filter(r => r.status === key).length;
-      return `<button data-tab="${key}" class="shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-colors ${filter === key ? 'bg-skynex-dark text-white' : 'bg-white dark:bg-neutral-900 border border-skynex-border dark:border-neutral-800 text-slate-600 dark:text-slate-400 hover:border-skynex-dark'}">${label} (${count})</button>`;
+      return `<button data-tab="${key}" class="shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${filter === key ? 'bg-skynex-dark text-white' : 'bg-white dark:bg-neutral-900 border border-skynex-border dark:border-neutral-800 text-slate-600 dark:text-slate-400 hover:border-skynex-dark'}">${label} (${count})</button>`;
     }).join('');
     tabsWrap.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { filter = b.dataset.tab; renderTabs(); renderList(); }));
   }
