@@ -9,7 +9,7 @@ const Layout = {
         <div class="flex justify-between items-center h-20 md:h-24">
           <div class="flex-shrink-0 flex items-center">
             <a href="/" class="flex items-center gap-3" aria-label="Skynex Solutions home">
-              <img src="/skynex-online.svg" alt="" width="32" height="32" class="h-6 md:h-8 w-auto" onerror="this.src='https://placehold.co/150x40/ffffff/050505?text=SKYNEX'">
+              <img src="/assets/logo-header.webp" alt="" width="676" height="96" class="h-6 md:h-8 w-auto" onerror="this.onerror=null;this.src='/skynex-online.svg'">
             </a>
           </div>
           <div class="hidden md:flex gap-x-6 lg:gap-x-9 items-center">
