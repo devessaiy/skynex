@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/js/tailwind-config.js"></script>
@@ -77,85 +77,129 @@
       </div>
     </section>
 
-          <section id="trideta" class="py-24 md:py-32 bg-skynex-gray dark:bg-neutral-950 scroll-mt-20">
-            <div class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
-              <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
-                <div>
-                  <span class="inline-block py-1 px-3 rounded-full border border-skynex-blue text-skynex-bluetext dark:text-skynex-bluelight text-[10px] font-bold uppercase tracking-widest mb-6">Current Flagship</span>
-                  <h2 class="text-4xl md:text-6xl font-bold tracking-tight text-skynex-dark dark:text-white mb-6">TRIDETA.</h2>
-                  <p class="text-2xl font-light text-skynex-dark dark:text-white mb-6 leading-snug">The comprehensive, multi-tenancy school management platform.</p>
-                  <p class="text-lg text-slate-600 dark:text-slate-400 font-light leading-relaxed mb-10">A school management platform built for Nursery, Primary and Secondary levels handling students, results and day-to-day administration in one place.</p>
-                  <div class="flex items-center gap-6">
-                    <button class="px-8 py-4 rounded-full bg-white dark:bg-neutral-900 text-skynex-dark dark:text-white font-medium border border-skynex-border dark:border-neutral-800 hover:border-skynex-dark transition-colors">Explore Trideta</button>
-                    <span class="text-sm font-semibold tracking-widest uppercase text-skynex-blue">Live Platform</span>
-                  </div>
-                </div>
-                
-                <div id="trideta-video-container" class="relative w-full aspect-[4/3] bg-[#0a0f1a] rounded-2xl overflow-hidden shadow-2xl shadow-slate-200/50 group">
-                  <video id="trideta-video" class="absolute inset-0 w-full h-full object-cover" muted playsinline loop preload="none" poster="/assets/tridetaintro.png">
-                    <source data-src="/assets/tridetaintro.webm" type="video/webm">
-                    Your browser does not support the video tag.
-                  </video>
-                  <button id="mobile-sound-toggle" class="md:hidden absolute bottom-4 right-4 bg-black/60 backdrop-blur-md text-white w-10 h-10 rounded-full flex items-center justify-center border border-white/20 z-10 transition-transform active:scale-95">
-                    <i class="fa-solid fa-volume-xmark text-sm" id="sound-icon"></i>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </section>
-    
-          <section id="featured-work" hidden class="py-24 md:py-32 bg-white dark:bg-neutral-900 border-b border-skynex-border dark:border-neutral-800" aria-labelledby="featured-work-title">
-            <div class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
-              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-                <h2 id="featured-work-title" class="text-3xl md:text-5xl font-bold tracking-tighter text-skynex-dark dark:text-white">Selected work</h2>
-                <a href="/portfolio" class="text-sm font-bold text-skynex-dark dark:text-white underline underline-offset-4">See all projects</a>
-              </div>
-              <div id="featured-work-grid" class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-14"></div>
-            </div>
-          </section>
+    <div class="sx-page">
+      <div class="sx-marquee" aria-hidden="true">
+        <div class="sx-marquee__track">
+          <ul><li>Web development</li><li>Mobile apps</li><li>Cloud &amp; data</li><li>School management</li><li>System integration</li><li>ICT supply</li><li>Branding</li><li>Digital marketing</li><li>Commercial printing</li></ul>
+          <ul><li>Web development</li><li>Mobile apps</li><li>Cloud &amp; data</li><li>School management</li><li>System integration</li><li>ICT supply</li><li>Branding</li><li>Digital marketing</li><li>Commercial printing</li></ul>
+        </div>
+      </div>
 
-          <section class="py-32 bg-skynex-dark text-white relative overflow-hidden">
-            <div class="absolute right-0 top-1/2 -translate-y-1/2 opacity-5 pointer-events-none">
-              <img src="/skynex-offline.svg" alt="" class="w-[800px] h-auto" onerror="this.style.display='none'">
-            </div>
-            <div class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 relative z-10 text-center">
-              <h2 class="text-4xl md:text-6xl font-bold tracking-tight mb-8">Pioneering what's next.</h2>
-              <p class="text-xl md:text-2xl text-slate-300 font-light max-w-3xl mx-auto leading-relaxed mb-12">
-                While Trideta drives our current ecosystem, our R&D division is actively engineering proprietary software for security, advanced data processing, and integrated enterprise solutions.
-              </p>
-              <div class="inline-flex items-center justify-center gap-3 text-white font-medium tracking-widest uppercase text-sm border border-white/20 px-8 py-4 rounded-full">
-                <i aria-hidden="true" class="fa-solid fa-lock text-xs"></i> More Products Coming Soon
+      <section id="trideta" class="sx-section scroll-mt-20" aria-labelledby="trideta-title">
+        <div class="sx-wrap">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div class="lg:col-span-5" data-reveal>
+              <p class="sx-eyebrow">Flagship product</p>
+              <h2 id="trideta-title" class="sx-h2">Trideta runs the <span class="sx-td-text">whole school day.</span></h2>
+              <p class="sx-lede">One multi-school platform for Nursery, Primary and Secondary: students, results, fees, attendance and parents, on the web and in the Android app.</p>
+              <ul class="sx-checks">
+                <li>Report cards your parents can open on their phones</li>
+                <li>Fees, receipts and balances that add up</li>
+                <li>Daily attendance for students and staff</li>
+                <li>Quizzes, weekly stars and school notices</li>
+              </ul>
+              <div class="sx-actions">
+                <a href="https://trideta.skynex.com.ng" target="_blank" rel="noopener noreferrer" class="sx-btn">Open Trideta <span class="sx-arrow" aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>
+                <a href="#trideta-film" class="sx-btn sx-btn--ghost"><i class="fa-solid fa-play text-xs" aria-hidden="true"></i> Watch the film</a>
               </div>
+              <p class="sx-live mt-8"><span></span> Live platform &middot; used by schools today</p>
             </div>
-          </section>
-    
-          <section class="py-24 md:py-32 bg-white dark:bg-neutral-900">
-            <div class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
-              <div class="flex flex-col md:flex-row justify-between items-end mb-16 md:mb-24 gap-8">
-                <div>
-                  <h2 class="text-4xl md:text-5xl font-bold tracking-tight text-skynex-dark dark:text-white mb-4">Core Capabilities</h2>
-                  <p class="text-xl text-slate-600 dark:text-slate-400 font-light max-w-2xl">Precision engineering across software, infrastructure, and brand identity.</p>
-                </div>
-                <a href="/services" class="text-sm font-bold uppercase tracking-widest text-skynex-dark dark:text-white border-b border-skynex-dark pb-1 hover:text-skynex-blue hover:border-skynex-blue transition-colors">
-                  View All Services
-                </a>
-              </div>
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-16 border-t border-skynex-border dark:border-neutral-800 pt-16">
-                <div>
-                  <h3 class="text-2xl font-bold text-skynex-dark dark:text-white mb-4">Software & Cloud Engineering</h3>
-                  <p class="text-slate-600 dark:text-slate-400 font-light leading-relaxed">Websites, web and mobile applications, cloud infrastructure and data analytics, built for reliability and tailored to how your organisation works.</p>
-                </div>
-                <div>
-                  <h3 class="text-2xl font-bold text-skynex-dark dark:text-white mb-4">System Integration & Hardware</h3>
-                  <p class="text-slate-600 dark:text-slate-400 font-light leading-relaxed">Seamless integration of complex IT systems, coupled with the procurement, deployment, and maintenance of premium networking and hardware devices.</p>
-                </div>
-                <div>
-                  <h3 class="text-2xl font-bold text-skynex-dark dark:text-white mb-4">Creative, Brand & Marketing</h3>
-                  <p class="text-slate-600 dark:text-slate-400 font-light leading-relaxed">Brand identity, visual communication, multimedia production and digital marketing to help organisations be seen and remembered.</p>
-                </div>
-              </div>
+            <div class="lg:col-span-7" data-reveal style="--d:.12s">
+              <div data-trideta-stage="full"></div>
             </div>
-          </section>
+          </div>
+
+          <div class="sx-grid sx-grid--3 mt-16 md:mt-24">
+            <div class="sx-card sx-card--hover" data-reveal><span class="sx-card__spot"></span><span class="sx-card__icon sx-tint--mint"><i class="fa-solid fa-file-lines" aria-hidden="true"></i></span><h3 class="sx-h3">Results &amp; report cards</h3><p class="sx-body">Scores in, averages and positions out. Publish a class at once and parents see the report card straight away.</p></div>
+            <div class="sx-card sx-card--hover" data-reveal style="--d:.08s"><span class="sx-card__spot"></span><span class="sx-card__icon sx-tint--yellow"><i class="fa-solid fa-receipt" aria-hidden="true"></i></span><h3 class="sx-h3">Fees &amp; receipts</h3><p class="sx-body">Set fees per class, record payments and send receipts, with every balance kept up to date for the bursar.</p></div>
+            <div class="sx-card sx-card--hover" data-reveal style="--d:.16s"><span class="sx-card__spot"></span><span class="sx-card__icon sx-tint--blue"><i class="fa-solid fa-user-check" aria-hidden="true"></i></span><h3 class="sx-h3">Attendance</h3><p class="sx-body">Quick daily registers for every class, plus staff check-in for schools that want it.</p></div>
+            <div class="sx-card sx-card--hover" data-reveal><span class="sx-card__spot"></span><span class="sx-card__icon sx-tint--purple"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i></span><h3 class="sx-h3">Parent &amp; student app</h3><p class="sx-body">Results, notices and fees in one app, with a separate profile for each child in the family.</p></div>
+            <div class="sx-card sx-card--hover" data-reveal style="--d:.08s"><span class="sx-card__spot"></span><span class="sx-card__icon sx-tint--mint"><i class="fa-solid fa-star" aria-hidden="true"></i></span><h3 class="sx-h3">Quizzes &amp; weekly stars</h3><p class="sx-body">Class quizzes students take in the app, with the week&rsquo;s top scorers celebrated.</p></div>
+            <div class="sx-card sx-card--hover" data-reveal style="--d:.16s"><span class="sx-card__spot"></span><span class="sx-card__icon sx-tint--yellow"><i class="fa-solid fa-id-card" aria-hidden="true"></i></span><h3 class="sx-h3">ID cards &amp; notices</h3><p class="sx-body">Printable student ID cards in the school&rsquo;s colours, and notices that reach every parent.</p></div>
+          </div>
+
+          <div id="trideta-film" class="sx-film mt-6 scroll-mt-28" data-reveal>
+            <div class="sx-film__text">
+              <p class="sx-eyebrow">The Trideta film</p>
+              <h3 class="sx-h3">See it working, in under a minute.</h3>
+              <p class="sx-body mt-3">Hover over the film to hear it. On a phone, tap the speaker.</p>
+            </div>
+            <div id="trideta-video-container" class="relative w-full aspect-video bg-[#0a0f1a] rounded-2xl overflow-hidden group">
+              <video id="trideta-video" class="absolute inset-0 w-full h-full object-cover" muted playsinline loop preload="none" poster="/assets/tridetaintro.png">
+                <source data-src="/assets/tridetaintro.webm" type="video/webm">
+                Your browser does not support the video tag.
+              </video>
+              <button id="mobile-sound-toggle" class="md:hidden absolute bottom-4 right-4 bg-black/60 backdrop-blur-md text-white w-10 h-10 rounded-full flex items-center justify-center border border-white/20 z-10 transition-transform active:scale-95" aria-label="Turn sound on or off">
+                <i class="fa-solid fa-volume-xmark text-sm" id="sound-icon"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="featured-work" hidden class="sx-section sx-section--alt" aria-labelledby="featured-work-title">
+        <div class="sx-wrap">
+          <div class="sx-head" data-reveal>
+            <div>
+              <p class="sx-eyebrow">Selected work</p>
+              <h2 id="featured-work-title" class="sx-h2">Built by Skynex, <span class="sx-soft">used every day.</span></h2>
+            </div>
+            <a href="/portfolio" class="sx-link">See all projects <span class="sx-arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div id="featured-work-grid" class="sx-grid sx-grid--2"></div>
+        </div>
+      </section>
+
+      <section class="sx-section" aria-labelledby="capabilities-title">
+        <div class="sx-wrap">
+          <div class="sx-head" data-reveal>
+            <div>
+              <p class="sx-eyebrow">Core capabilities</p>
+              <h2 id="capabilities-title" class="sx-h2">Precision engineering, <span class="sx-soft">from code to cables to brand.</span></h2>
+            </div>
+            <a href="/services" class="sx-link">View all services <span class="sx-arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="sx-grid sx-grid--3">
+            <a href="/services#web-development" class="sx-card sx-cap" data-reveal>
+              <span class="sx-card__spot"></span><span class="sx-card__num">01</span>
+              <span class="sx-card__icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span>
+              <h3 class="sx-h3">Software &amp; Cloud Engineering</h3>
+              <p class="sx-body">Websites, web and mobile applications, cloud infrastructure and data analytics, built for reliability and tailored to how your organisation works.</p>
+              <ul class="sx-chips mt-6"><li class="sx-chip">Web</li><li class="sx-chip">Mobile</li><li class="sx-chip">Cloud</li><li class="sx-chip">Analytics</li></ul>
+              <span class="sx-cap__go" aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="/services#system-integration" class="sx-card sx-cap" data-reveal style="--d:.08s">
+              <span class="sx-card__spot"></span><span class="sx-card__num">02</span>
+              <span class="sx-card__icon"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></span>
+              <h3 class="sx-h3">System Integration &amp; Hardware</h3>
+              <p class="sx-body">Seamless integration of complex IT systems, coupled with the procurement, deployment, and maintenance of premium networking and hardware devices.</p>
+              <ul class="sx-chips mt-6"><li class="sx-chip">Integration</li><li class="sx-chip">Networking</li><li class="sx-chip">ICT supply</li><li class="sx-chip">Support</li></ul>
+              <span class="sx-cap__go" aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="/services#branding-and-creative-services" class="sx-card sx-cap" data-reveal style="--d:.16s">
+              <span class="sx-card__spot"></span><span class="sx-card__num">03</span>
+              <span class="sx-card__icon"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></span>
+              <h3 class="sx-h3">Creative, Brand &amp; Marketing</h3>
+              <p class="sx-body">Brand identity, visual communication, multimedia production and digital marketing to help organisations be seen and remembered.</p>
+              <ul class="sx-chips mt-6"><li class="sx-chip">Branding</li><li class="sx-chip">Design</li><li class="sx-chip">Marketing</li><li class="sx-chip">Printing</li></ul>
+              <span class="sx-cap__go" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="sx-section sx-section--dark" aria-labelledby="rnd-title" data-loop>
+        <div class="sx-orbits" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="sx-wrap relative text-center" data-reveal>
+          <p class="sx-eyebrow sx-eyebrow--plain justify-center">Research &amp; development</p>
+          <h2 id="rnd-title" class="sx-h2 mx-auto" style="max-width:48rem">Pioneering what&rsquo;s next.</h2>
+          <p class="sx-lede mx-auto">While Trideta drives our current ecosystem, our R&amp;D division is actively engineering proprietary software for security, advanced data processing, and integrated enterprise solutions.</p>
+          <div class="mt-10 inline-flex items-center justify-center gap-3 font-medium tracking-widest uppercase text-xs border border-white/20 px-7 py-4 rounded-full text-white">
+            <i aria-hidden="true" class="fa-solid fa-lock text-[10px]"></i> More products coming soon
+          </div>
+        </div>
+      </section>
+    </div>
         </div>
   </main>
 
@@ -166,6 +210,7 @@
   <script src="/js/components/layout.js" defer></script>
   <script src="/js/core/app.js" defer></script>
   <script src="/js/features/trideta-video.js" defer></script>
+  <script src="/js/features/trideta-motion.js" defer></script>
   <script src="/js/lib/public-api.js" defer></script>
   <script src="/js/lib/search.js" defer></script>
   <script src="/js/features/search-ui.js" defer></script>

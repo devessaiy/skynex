@@ -45,39 +45,63 @@ const Layout = {
     </nav>
   `,
 
+  // Pre-footer call to action. Left out on pages whose <body> has data-no-cta (the Contact page).
+  Cta: () => document.body.hasAttribute('data-no-cta') ? '' : /*html*/`
+    <section class="sx-page pb-[clamp(4rem,8vw,7rem)] pt-[clamp(1rem,3vw,2rem)]" aria-labelledby="cta-title">
+      <div class="sx-wrap">
+        <div class="sx-cta" data-reveal data-loop>
+          <p class="sx-eyebrow" style="color:#a1a1aa">Work with Skynex</p>
+          <h2 id="cta-title" class="sx-h2">Have a project in mind? <span style="color:#71717a">Let&rsquo;s build it properly.</span></h2>
+          <p class="mt-5 max-w-xl text-base md:text-lg leading-relaxed">Websites, apps, cloud, hardware and brand. Tell us what you need and we will reply with a clear plan.</p>
+          <div class="sx-actions">
+            <a href="/contact" class="sx-btn sx-btn--light">Start a conversation <span class="sx-arrow" aria-hidden="true">&rarr;</span></a>
+            <a href="${AppConfig.company.whatsappUrl}" target="_blank" rel="noopener noreferrer" class="sx-btn sx-btn--outline-light"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
+          </div>
+        </div>
+      </div>
+    </section>`,
+
   Footer: () => /*html*/`
-    <footer class="bg-white dark:bg-neutral-900 border-t border-skynex-border dark:border-neutral-800 pt-12 md:pt-16 pb-8">
-      <div class="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-12 mb-12 md:mb-16">
-          ${AppConfig.footerColumns.map(column => UI.FooterColumn(column)).join('')}
+    ${Layout.Cta()}
+    <footer class="sx-footer pt-14 md:pt-20 pb-8 overflow-hidden">
+      <div class="sx-wrap">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 mb-12 md:mb-16">
+          <div class="lg:col-span-4">
+            <a href="/" class="inline-flex items-center gap-3" aria-label="Skynex Solutions home">
+              <img src="/skynex-online.svg" alt="" width="36" height="36" class="h-9 w-auto">
+              <span class="text-lg font-semibold tracking-tight">Skynex Solutions</span>
+            </a>
+            <p class="mt-5 text-sm leading-relaxed max-w-xs" style="color:var(--sx-ink-soft)">Software, cloud, systems and creative services from Suleja, Niger State. Home of Trideta.</p>
+            <a href="mailto:${AppConfig.company.email}" class="mt-5 inline-block text-sm font-medium underline underline-offset-4" style="text-decoration-color:var(--sx-line)">${AppConfig.company.email}</a>
+          </div>
+          <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-10">
+            ${AppConfig.footerColumns.map(column => UI.FooterColumn(column)).join('')}
+          </div>
         </div>
 
-        <div class="border-t border-skynex-border dark:border-neutral-800 mb-8"></div>
+        <p class="sx-footer__brand" aria-hidden="true">SKYNEX</p>
 
-        <div class="mb-8">
-          <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed max-w-4xl text-center md:text-left mx-auto md:mx-0">
+        <div class="border-t mt-6 pt-8 flex flex-col gap-6" style="border-color:var(--sx-line)">
+          <p class="text-xs leading-relaxed max-w-4xl text-center md:text-left mx-auto md:mx-0" style="color:var(--sx-ink-soft)">
             Copyright &copy; <span>${AppConfig.company.year}</span> ${AppConfig.company.name}. All Rights Reserved. RC: ${AppConfig.company.rc}.
             Trideta and associated product names are proprietary assets of Skynex Solutions Limited. Check our official contact pages for authentic communication.
           </p>
-        </div>
-
-        <div class="flex flex-col lg:flex-row justify-center lg:justify-between items-center gap-6">
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2">
-            <span class="text-xs font-bold text-skynex-dark dark:text-white uppercase">Nigeria/English</span>
-            <span class="w-[1px] h-3 bg-slate-300 hidden sm:block"></span>
-            <a href="/privacy-policy" class="text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-skynex-dark dark:hover:text-white hover:underline transition-all">Privacy Policy</a>
-            <a href="/terms-of-service" class="text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-skynex-dark dark:hover:text-white hover:underline transition-all">Terms of Service</a>
-            <a href="/legal" class="text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-skynex-dark dark:hover:text-white hover:underline transition-all">Legal</a>
-            <a href="/sitemap" class="text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-skynex-dark dark:hover:text-white hover:underline transition-all">Sitemap</a>
-            <a href="#cookie-settings" data-cookie-settings class="text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-skynex-dark dark:hover:text-white hover:underline transition-all">Cookie Settings</a>
-          </div>
-          <div class="${AppConfig.company.social && Object.values(AppConfig.company.social).some(Boolean) ? 'flex' : 'hidden'} flex-col md:flex-row items-center justify-center gap-4 md:gap-6">
-            <span class="text-xs font-bold text-slate-600 dark:text-slate-400 tracking-widest uppercase">Stay Connected</span>
-            <div class="flex gap-4 justify-center">
-              ${[['linkedin','fa-linkedin-in','LinkedIn'],['x','fa-x-twitter','X'],['instagram','fa-instagram','Instagram']]
-                .filter(([k]) => AppConfig.company.social && AppConfig.company.social[k])
-                .map(([k, icon, label]) => `<a href="${AppConfig.company.social[k]}" target="_blank" rel="noopener noreferrer" aria-label="Skynex on ${label}" class="text-slate-800 dark:text-slate-300 hover:text-skynex-blue transition-colors"><i class="fa-brands ${icon} text-lg" aria-hidden="true"></i></a>`).join('')}
+          <div class="flex flex-col lg:flex-row justify-center lg:justify-between items-center gap-6">
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs font-medium">
+              <span class="font-semibold uppercase tracking-wider">Nigeria/English</span>
+              <a href="/privacy-policy" class="footer-link">Privacy Policy</a>
+              <a href="/terms-of-service" class="footer-link">Terms of Service</a>
+              <a href="/legal" class="footer-link">Legal</a>
+              <a href="/sitemap" class="footer-link">Sitemap</a>
+              <a href="#cookie-settings" data-cookie-settings class="footer-link">Cookie Settings</a>
+            </div>
+            <div class="${AppConfig.company.social && Object.values(AppConfig.company.social).some(Boolean) ? 'flex' : 'hidden'} flex-col md:flex-row items-center justify-center gap-4 md:gap-6">
+              <span class="text-xs font-semibold tracking-widest uppercase" style="color:var(--sx-ink-soft)">Stay Connected</span>
+              <div class="flex gap-3 justify-center">
+                ${[['linkedin','fa-linkedin-in','LinkedIn'],['x','fa-x-twitter','X'],['instagram','fa-instagram','Instagram']]
+                  .filter(([k]) => AppConfig.company.social && AppConfig.company.social[k])
+                  .map(([k, icon, label]) => `<a href="${AppConfig.company.social[k]}" target="_blank" rel="noopener noreferrer" aria-label="Skynex on ${label}" class="w-9 h-9 rounded-full border flex items-center justify-center transition-colors hover:bg-[var(--sx-ink)] hover:text-[var(--sx-canvas)]" style="border-color:var(--sx-line)"><i class="fa-brands ${icon} text-sm" aria-hidden="true"></i></a>`).join('')}
+              </div>
             </div>
           </div>
         </div>

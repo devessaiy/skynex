@@ -4,6 +4,7 @@
 // Every page is its own real HTML file. This injects the shared header and footer into the
 // #site-header / #site-footer placeholders and wires up the behaviour shared by every page.
 // (There is no client-side router: links are ordinary links to real pages.)
+document.documentElement.classList.add('js');   // turns on the reveal-on-scroll styles; without JavaScript everything just shows
 const AppController = {
 
   isMenuOpen: false,
@@ -134,7 +135,49 @@ const AppController = {
     });
   },
 
+  // Motion helpers shared by every public page (see the REDESIGN block in css/site.css):
+  //   [data-reveal]  fades/slides in once when it scrolls into view (stagger with style="--d:.1s")
+  //   [data-loop]    looping animation, paused (.sx-paused) while off-screen so it costs nothing
+  //   [data-count]   number that counts up to its value when it first appears
+  //   .sx-card       soft spotlight that follows the pointer
+  // Elements added later (e.g. portfolio rows loaded from the database) are picked up automatically.
+  initMotion: () => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fmt = (n, el) => (el.dataset.prefix || '') + Math.round(n).toLocaleString('en-GB') + (el.dataset.suffix || '');
+    const countUp = (el) => {
+      const to = Number(el.dataset.count) || 0;
+      if (reduce) { el.textContent = fmt(to, el); return; }
+      const t0 = performance.now(), dur = Number(el.dataset.duration) || 1600;
+      const step = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = fmt(to * (1 - Math.pow(1 - k, 3)), el); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    };
+    const once = new IntersectionObserver((entries) => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      once.unobserve(e.target);
+      if (e.target.hasAttribute('data-count')) countUp(e.target); else e.target.classList.add('is-in');
+    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    const loops = new IntersectionObserver((entries) => entries.forEach(e => {
+      e.target.classList.toggle('sx-paused', !e.isIntersecting);
+      e.target.dispatchEvent(new CustomEvent(e.isIntersecting ? 'sx:visible' : 'sx:hidden'));
+    }), { threshold: 0 });
+    const scan = (root) => {
+      root.querySelectorAll('[data-reveal]:not([data-seen]), [data-count]:not([data-seen])').forEach(el => { el.setAttribute('data-seen', ''); once.observe(el); });
+      root.querySelectorAll('[data-loop]:not([data-seen-loop])').forEach(el => { el.setAttribute('data-seen-loop', ''); el.classList.add('sx-paused'); loops.observe(el); });
+    };
+    scan(document);
+    new MutationObserver((muts) => { if (muts.some(m => m.addedNodes.length)) scan(document); })
+      .observe(document.body, { childList: true, subtree: true });
+    document.addEventListener('pointermove', (e) => {
+      const card = e.target.closest && e.target.closest('.sx-card');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+  },
+
   initEvents: () => {
+    AppController.initMotion();
     AppController.initMobileMenu();
     AppController.initFooterAccordion();
     AppController.markActiveNav();
