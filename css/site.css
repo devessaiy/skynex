@@ -872,3 +872,5 @@ body { overflow-wrap: break-word; }
   .tdx .sx-toast { font-size: 12px; bottom: 6%; }
   .tdx__tag { font-size: 11px; top: 2%; }
 }
+/* The <body> carries Tailwind's bg-white / text-slate-900; the soft green page colours win here */
+body.bg-white { background-color: var(--sx-canvas); color: var(--sx-text); }
