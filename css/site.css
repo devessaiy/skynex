@@ -908,3 +908,8 @@ body.bg-white { background-color: var(--sx-canvas); color: var(--sx-text); }
 .sx-staff #staff-sidebar nav a[aria-current] i { color: var(--sx-accent); }
 .sx-staff #staff-main h2 { font-family: var(--sx-font-head); letter-spacing: -.015em; color: var(--sx-ink); }
 .sx-staff .text-skynex-bluetext { color: var(--sx-blob); }
+
+/* Hero runs full bleed: no card frame, the white band spans the page, content stays centred */
+.sxh { padding: 0; }
+.sxh__card { max-width: none; border: 0; border-bottom: 1px solid var(--sx-line); border-radius: 0; padding-block: clamp(2rem, 5vw, 4.5rem) clamp(1.75rem, 4vw, 3.5rem); padding-inline: max(1.25rem, calc((100% - 1280px) / 2 + 3.5rem)); }
+@media (max-width: 767px) { .sxh__card { padding-inline: 1.25rem; padding-top: 1.75rem; } }
