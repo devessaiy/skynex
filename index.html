@@ -25,7 +25,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -41,39 +41,46 @@
 
   <main id="app-root" class="pt-20 md:pt-24 min-h-screen">
     <div class="page-view">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__head">
-        <h1 id="hero-title" class="hero__title"><span class="hero__title-soft">Engineering the future</span> of digital business.</h1>
-        <p class="hero__lede">Software development, cloud infrastructure and digital products for forward-thinking organisations. Home of Trideta, the school management platform.</p>
+    <section class="sxh" aria-labelledby="hero-title">
+      <div class="sxh__card">
+        <div class="sxh__grid">
+          <div class="sxh__text">
+            <span class="sxh__doodle" aria-hidden="true"></span>
+            <h1 id="hero-title" class="hero__title">Engineering the <span class="sx-box">future</span> of digital business</h1>
+            <p class="hero__lede">Software development, cloud infrastructure and digital products for forward-thinking organisations. Home of Trideta, the school management platform.</p>
 
-        <form class="hero-search" role="search" action="/search" method="get" data-site-search>
-          <label for="hero-q" class="sr-only">Search the Skynex website</label>
-          <div class="hero-search__box">
-            <svg class="hero-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-            <input id="hero-q" name="q" type="search" maxlength="100" autocomplete="off" enterkeyhint="search" placeholder="Search products, services, news and more"
-                   role="combobox" aria-expanded="false" aria-controls="hero-q-list" aria-autocomplete="list">
-            <button type="button" class="hero-search__clear" data-search-clear hidden aria-label="Clear search">&times;</button>
-            <button type="submit" class="hero-search__go">Search</button>
+            <form class="hero-search" role="search" action="/search" method="get" data-site-search>
+              <label for="hero-q" class="sr-only">Search the Skynex website</label>
+              <div class="hero-search__box">
+                <svg class="hero-search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="hero-q" name="q" type="search" maxlength="100" autocomplete="off" enterkeyhint="search" placeholder="Search products, services, news and more"
+                       role="combobox" aria-expanded="false" aria-controls="hero-q-list" aria-autocomplete="list">
+                <button type="button" class="hero-search__clear" data-search-clear hidden aria-label="Clear search">&times;</button>
+                <button type="submit" class="hero-search__go">Search</button>
+              </div>
+              <ul id="hero-q-list" class="search-pop" role="listbox" aria-label="Search suggestions" hidden></ul>
+              <p class="sr-only" role="status" aria-live="polite" data-search-status></p>
+            </form>
+
+            <div class="hero__actions">
+              <a class="btn-pill" href="#trideta">See Trideta</a>
+              <a class="link-quiet" href="/contact">Discuss a project</a>
+            </div>
           </div>
-          <ul id="hero-q-list" class="search-pop" role="listbox" aria-label="Search suggestions" hidden></ul>
-          <p class="sr-only" role="status" aria-live="polite" data-search-status></p>
-        </form>
-
-        <div class="hero__actions">
-          <a class="btn-pill" href="#trideta">See Trideta</a>
-          <a class="link-quiet" href="/contact">Discuss a project</a>
+          <div class="sxh__art" aria-hidden="true" data-loop>
+            <span class="sxh__spiral"></span><span class="sxh__wave"></span>
+            <div class="sxh__blob"></div><div class="sxh__ring"></div>
+            <div class="sxh__phone sxh__phone--b"><img src="/assets/trideta/parent-home.png" alt="" width="560" height="1117" decoding="async"></div>
+            <div class="sxh__phone sxh__phone--a"><img src="/assets/trideta/admin-home.png" alt="" width="560" height="1117" fetchpriority="high" decoding="async"></div>
+            <div class="sx-toast"><span class="sx-toast__ic"><i class="fa-solid fa-check"></i></span><span><strong>Results published</strong><small>Basic 2 &middot; 30 report cards</small></span></div>
+            <span class="sxh__coil"></span>
+          </div>
         </div>
-      </div>
-
-      <div class="hero__field" aria-hidden="true">
-        <canvas></canvas>
-        <img class="hero__fallback" src="/skynex-offline.svg" alt="" width="512" height="512" decoding="async" onerror="this.style.display='none'">
-      </div>
-
-      <div class="hero__foot">
-        <p>Suleja, Niger State, Nigeria</p>
-        <p>Trideta, our school management platform, is live.</p>
-        <p><a href="#trideta">Scroll to explore</a></p>
+        <dl class="sxh__stats">
+          <div><dt>Services<br>we offer</dt><dd>12</dd></div>
+          <div><dt>Practice<br>areas</dt><dd>3</dd></div>
+          <div><dt>Flagship<br>product</dt><dd>Trideta</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -85,12 +92,12 @@
         </div>
       </div>
 
-      <section id="trideta" class="sx-section scroll-mt-20" aria-labelledby="trideta-title">
+      <section id="trideta" class="sx-section sx-tdband scroll-mt-20" aria-labelledby="trideta-title">
         <div class="sx-wrap">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div class="lg:col-span-5" data-reveal>
               <p class="sx-eyebrow">Flagship product</p>
-              <h2 id="trideta-title" class="sx-h2">Trideta runs the <span class="sx-td-text">whole school day.</span></h2>
+              <h2 id="trideta-title" class="sx-h2">Trideta runs the <span class="sx-box">whole school</span> day</h2>
               <p class="sx-lede">One multi-school platform for Nursery, Primary and Secondary: students, results, fees, attendance and parents, on the web and in the Android app.</p>
               <ul class="sx-checks">
                 <li>Report cards your parents can open on their phones</li>
@@ -124,9 +131,9 @@
               <h3 class="sx-h3">See it working, in under a minute.</h3>
               <p class="sx-body mt-3">Hover over the film to hear it. On a phone, tap the speaker.</p>
             </div>
-            <div id="trideta-video-container" class="relative w-full aspect-video bg-[#0a0f1a] rounded-2xl overflow-hidden group">
-              <video id="trideta-video" class="absolute inset-0 w-full h-full object-cover" muted playsinline loop preload="none" poster="/assets/tridetaintro.png">
-                <source data-src="/assets/tridetaintro.webm" type="video/webm">
+            <div id="trideta-video-container" class="relative w-full aspect-video bg-[#0b0b0c] rounded-2xl overflow-hidden group">
+              <video id="trideta-video" class="absolute inset-0 w-full h-full object-cover" muted playsinline loop preload="none" poster="/assets/trideta-film.jpg">
+                <source data-src="/assets/trideta-film.webm" type="video/webm">
                 Your browser does not support the video tag.
               </video>
               <button id="mobile-sound-toggle" class="md:hidden absolute bottom-4 right-4 bg-black/60 backdrop-blur-md text-white w-10 h-10 rounded-full flex items-center justify-center border border-white/20 z-10 transition-transform active:scale-95" aria-label="Turn sound on or off">
@@ -142,7 +149,7 @@
           <div class="sx-head" data-reveal>
             <div>
               <p class="sx-eyebrow">Selected work</p>
-              <h2 id="featured-work-title" class="sx-h2">Built by Skynex, <span class="sx-soft">used every day.</span></h2>
+              <h2 id="featured-work-title" class="sx-h2">Selected <span class="sx-box">work</span></h2>
             </div>
             <a href="/portfolio" class="sx-link">See all projects <span class="sx-arrow" aria-hidden="true">&rarr;</span></a>
           </div>
@@ -155,7 +162,7 @@
           <div class="sx-head" data-reveal>
             <div>
               <p class="sx-eyebrow">Core capabilities</p>
-              <h2 id="capabilities-title" class="sx-h2">Precision engineering, <span class="sx-soft">from code to cables to brand.</span></h2>
+              <h2 id="capabilities-title" class="sx-h2">From code to cables to <span class="sx-box">brand</span></h2>
             </div>
             <a href="/services" class="sx-link">View all services <span class="sx-arrow" aria-hidden="true">&rarr;</span></a>
           </div>
@@ -168,7 +175,7 @@
               <ul class="sx-chips mt-6"><li class="sx-chip">Web</li><li class="sx-chip">Mobile</li><li class="sx-chip">Cloud</li><li class="sx-chip">Analytics</li></ul>
               <span class="sx-cap__go" aria-hidden="true">&rarr;</span>
             </a>
-            <a href="/services#system-integration" class="sx-card sx-cap" data-reveal style="--d:.08s">
+            <a href="/services#system-integration" class="sx-card sx-card--yellow sx-cap" data-reveal style="--d:.08s">
               <span class="sx-card__spot"></span><span class="sx-card__num">02</span>
               <span class="sx-card__icon"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></span>
               <h3 class="sx-h3">System Integration &amp; Hardware</h3>
@@ -176,7 +183,7 @@
               <ul class="sx-chips mt-6"><li class="sx-chip">Integration</li><li class="sx-chip">Networking</li><li class="sx-chip">ICT supply</li><li class="sx-chip">Support</li></ul>
               <span class="sx-cap__go" aria-hidden="true">&rarr;</span>
             </a>
-            <a href="/services#branding-and-creative-services" class="sx-card sx-cap" data-reveal style="--d:.16s">
+            <a href="/services#branding-and-creative-services" class="sx-card sx-card--purple sx-cap" data-reveal style="--d:.16s">
               <span class="sx-card__spot"></span><span class="sx-card__num">03</span>
               <span class="sx-card__icon"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></span>
               <h3 class="sx-h3">Creative, Brand &amp; Marketing</h3>
@@ -192,9 +199,9 @@
         <div class="sx-orbits" aria-hidden="true"><span></span><span></span><span></span></div>
         <div class="sx-wrap relative text-center" data-reveal>
           <p class="sx-eyebrow sx-eyebrow--plain justify-center">Research &amp; development</p>
-          <h2 id="rnd-title" class="sx-h2 mx-auto" style="max-width:48rem">Pioneering what&rsquo;s next.</h2>
+          <h2 id="rnd-title" class="sx-h2 mx-auto" style="max-width:48rem">Pioneering <span class="sx-box sx-box--light">what&rsquo;s next</span></h2>
           <p class="sx-lede mx-auto">While Trideta drives our current ecosystem, our R&amp;D division is actively engineering proprietary software for security, advanced data processing, and integrated enterprise solutions.</p>
-          <div class="mt-10 inline-flex items-center justify-center gap-3 font-medium tracking-widest uppercase text-xs border border-white/20 px-7 py-4 rounded-full text-white">
+          <div class="mt-10 inline-flex items-center justify-center gap-3 font-semibold tracking-widest uppercase text-xs border px-7 py-4 rounded-xl text-white" style="border-color:#8FE3B8">
             <i aria-hidden="true" class="fa-solid fa-lock text-[10px]"></i> More products coming soon
           </div>
         </div>
@@ -214,7 +221,6 @@
   <script src="/js/lib/public-api.js" defer></script>
   <script src="/js/lib/search.js" defer></script>
   <script src="/js/features/search-ui.js" defer></script>
-  <script src="/js/features/hero-field.js" defer></script>
   <script src="/js/lib/portfolio-render.js" defer></script>
   <script src="/js/pages/home-portfolio.js" defer></script>
   <script src="/js/pages/home.js" defer></script>

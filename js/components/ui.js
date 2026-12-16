@@ -8,7 +8,7 @@ const UI = {
   )),
 
   DesktopNavLinks: () => AppConfig.navLinks.filter(link => !link.mobileOnly).map(link => 
-    /*html*/`<a href="${link.href}" class="nav-link text-sm font-semibold tracking-wide uppercase">${link.label}</a>`
+    /*html*/`<a href="${link.href}" class="nav-link relative">${link.label}${link.label === 'Trideta' ? '<span class="nav-badge" aria-hidden="true">App</span>' : ''}</a>`
   ).join(''),
   
   MobileNavLinks: () => AppConfig.navLinks.map(link => 

@@ -59,7 +59,7 @@ const AppController = {
       if (e.shiftKey && i <= 0) { e.preventDefault(); stops[stops.length - 1].focus(); }
       else if (!e.shiftKey && i === stops.length - 1) { e.preventDefault(); btn.focus(); }
     });
-    const desktop = window.matchMedia('(min-width: 768px)');
+    const desktop = window.matchMedia('(min-width: 1024px)');
     const onChange = () => { if (desktop.matches && AppController.isMenuOpen) setOpen(false, false); };
     if (desktop.addEventListener) desktop.addEventListener('change', onChange); else desktop.addListener(onChange);
   },

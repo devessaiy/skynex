@@ -9,19 +9,18 @@ const Layout = {
         <div class="flex justify-between items-center h-20 md:h-24">
           <div class="flex-shrink-0 flex items-center">
             <a href="/" class="flex items-center gap-3" aria-label="Skynex Solutions home">
-              <img src="/skynex-online.svg" alt="" width="32" height="32" class="h-6 md:h-8 w-auto" onerror="this.src='https://placehold.co/150x40/ffffff/050505?text=SKYNEX'">
+              <img src="/skynex-online.svg" alt="" width="32" height="32" class="h-7 md:h-8 w-auto">
+              <span class="nav-brand">Skynex</span>
             </a>
           </div>
-          <div class="hidden md:flex gap-x-6 lg:gap-x-9 items-center">
+          <div class="hidden lg:flex gap-x-5 xl:gap-x-7 items-center">
             ${UI.DesktopNavLinks()}
             <a href="/search" class="nav-icon-link" aria-label="Search the website">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             </a>
-            <a href="/contact" class="px-6 py-2.5 rounded-full bg-skynex-dark text-white text-xs font-bold tracking-widest uppercase hover:bg-slate-800 transition-colors">
-              Engage
-            </a>
+            <a href="/contact" class="nav-engage">Engage</a>
           </div>
-          <div class="md:hidden flex items-center gap-1">
+          <div class="lg:hidden flex items-center gap-1">
             <a href="/search" class="nav-icon-link" aria-label="Search the website">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
             </a>
@@ -32,8 +31,8 @@ const Layout = {
         </div>
       </div>
 
-      <div id="mobile-menu" inert class="fixed inset-0 z-40 bg-white dark:bg-neutral-900 transform translate-x-full transition-transform duration-500 ease-in-out md:hidden pt-28 px-6 overflow-y-auto pb-10" style="height:100vh;height:100dvh;padding-bottom:calc(2.5rem + env(safe-area-inset-bottom,0px))">
-        <div class="flex flex-col space-y-8 text-3xl font-light tracking-tight text-center md:text-left">
+      <div id="mobile-menu" inert class="fixed inset-0 z-40 bg-white dark:bg-neutral-900 transform translate-x-full transition-transform duration-500 ease-in-out lg:hidden pt-28 px-6 overflow-y-auto pb-10" style="height:100vh;height:100dvh;padding-bottom:calc(2.5rem + env(safe-area-inset-bottom,0px))">
+        <div class="flex flex-col space-y-7 text-3xl text-center md:text-left">
           ${UI.MobileNavLinks()}
         </div>
         <div class="mt-16 pt-8 border-t border-skynex-border dark:border-neutral-800 text-center md:text-left">
@@ -50,8 +49,8 @@ const Layout = {
     <section class="sx-page pb-[clamp(4rem,8vw,7rem)] pt-[clamp(1rem,3vw,2rem)]" aria-labelledby="cta-title">
       <div class="sx-wrap">
         <div class="sx-cta" data-reveal data-loop>
-          <p class="sx-eyebrow" style="color:#a1a1aa">Work with Skynex</p>
-          <h2 id="cta-title" class="sx-h2">Have a project in mind? <span style="color:#71717a">Let&rsquo;s build it properly.</span></h2>
+          <p class="sx-eyebrow">Work with Skynex</p>
+          <h2 id="cta-title" class="sx-h2">Have a project <span class="sx-box sx-box--light">in mind?</span></h2>
           <p class="mt-5 max-w-xl text-base md:text-lg leading-relaxed">Websites, apps, cloud, hardware and brand. Tell us what you need and we will reply with a clear plan.</p>
           <div class="sx-actions">
             <a href="/contact" class="sx-btn sx-btn--light">Start a conversation <span class="sx-arrow" aria-hidden="true">&rarr;</span></a>
@@ -68,11 +67,11 @@ const Layout = {
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 mb-12 md:mb-16">
           <div class="lg:col-span-4">
             <a href="/" class="inline-flex items-center gap-3" aria-label="Skynex Solutions home">
-              <img src="/skynex-online.svg" alt="" width="36" height="36" class="h-9 w-auto">
-              <span class="text-lg font-semibold tracking-tight">Skynex Solutions</span>
+              <span class="sx-footer__logo"><img src="/skynex-online.svg" alt="" width="36" height="36" class="h-8 w-auto"></span>
+              <span class="sx-footer__name">Skynex Solutions</span>
             </a>
             <p class="mt-5 text-sm leading-relaxed max-w-xs" style="color:var(--sx-ink-soft)">Software, cloud, systems and creative services from Suleja, Niger State. Home of Trideta.</p>
-            <a href="mailto:${AppConfig.company.email}" class="mt-5 inline-block text-sm font-medium underline underline-offset-4" style="text-decoration-color:var(--sx-line)">${AppConfig.company.email}</a>
+            <a href="mailto:${AppConfig.company.email}" class="mt-5 inline-block text-sm font-medium underline underline-offset-4 break-all" style="text-decoration-color:#8FE3B8">${AppConfig.company.email}</a>
           </div>
           <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-10">
             ${AppConfig.footerColumns.map(column => UI.FooterColumn(column)).join('')}
