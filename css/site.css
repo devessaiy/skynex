@@ -913,3 +913,16 @@ body.bg-white { background-color: var(--sx-canvas); color: var(--sx-text); }
 .sxh { padding: 0; }
 .sxh__card { max-width: none; border: 0; border-bottom: 1px solid var(--sx-line); border-radius: 0; padding-block: clamp(2rem, 5vw, 4.5rem) clamp(1.75rem, 4vw, 3.5rem); padding-inline: max(1.25rem, calc((100% - 1280px) / 2 + 3.5rem)); }
 @media (max-width: 767px) { .sxh__card { padding-inline: 1.25rem; padding-top: 1.75rem; } }
+
+/* Inner page banners run full bleed like the home hero: no card frame, the white band spans the page,
+   content, doodles and blob stay lined up with the 1280px column */
+.sx-pagehead { --sx-bleed: max(0px, (100% - 1280px) / 2); padding: 0; }
+.sx-pagehead > .sx-wrap { max-width: none; border: 0; border-bottom: 1px solid var(--sx-line); border-radius: 0;
+  padding-inline: calc(var(--sx-bleed) + clamp(1.5rem, 4.5vw, 3.75rem)); }
+.sx-pagehead > .sx-wrap::before { left: calc(var(--sx-bleed) + clamp(1.5rem, 4.5vw, 3.75rem)); }
+.sx-pagehead > .sx-wrap::after { right: calc(var(--sx-bleed) + clamp(1.5rem, 4vw, 3.5rem)); }
+@media (min-width: 900px) {
+  .sx-pagehead--blob > .sx-wrap { padding-right: calc(var(--sx-bleed) + clamp(15rem, 30vw, 24rem)); }
+  .sx-pagehead__blob { right: calc(var(--sx-bleed) + clamp(2rem, 5vw, 4.5rem)); }
+}
+@media (max-width: 767px) { .sx-pagehead > .sx-wrap { padding-inline: 1.25rem; } .sx-pagehead > .sx-wrap::before { left: 1.25rem; } }
