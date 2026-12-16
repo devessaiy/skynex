@@ -1,7 +1,7 @@
 // ==========================================
 // FEATURE: TRIDETA SHOWCASE
 // ==========================================
-// Real Trideta app screens (assets/trideta/*.png, rendered from the app's own screen code with a
+// Real Trideta app screens (assets/trideta/*.webp, rendered from the app's own screen code with a
 // made-up demo school, so no real pupil appears) floating in a green blob, with a notification card
 // that changes every few seconds along with the screens.
 // Put  <div data-trideta-stage="full"></div>  (bigger phones, for wide spots) or
@@ -25,7 +25,7 @@ const TridetaMotion = {
   ],
 
   phone(n, id) {
-    return `<div class="tdx__phone tdx__phone--${n}"><img src="${TridetaMotion.base}${id}.png" alt="${TridetaMotion.alt[id]}" width="560" height="1117" loading="lazy" decoding="async"></div>`;
+    return `<div class="tdx__phone tdx__phone--${n}"><img src="${TridetaMotion.base}${id}.webp" alt="${TridetaMotion.alt[id]}" width="460" height="918" loading="lazy" decoding="async"></div>`;
   },
   toast(t) {
     return `<span class="sx-toast__ic"><i class="fa-solid ${t.icon}" aria-hidden="true"></i></span><span><strong>${t.title}</strong><small>${t.sub}</small></span>`;
@@ -56,7 +56,7 @@ const TridetaMotion = {
         phones.forEach(p => p.classList.add('is-swap'));
         toast.classList.add('is-out');
         setTimeout(() => {
-          phones.forEach((p, i) => { const img = p.firstElementChild; img.src = TridetaMotion.base + s[i] + '.png'; img.alt = TridetaMotion.alt[s[i]]; p.classList.remove('is-swap'); });
+          phones.forEach((p, i) => { const img = p.firstElementChild; img.src = TridetaMotion.base + s[i] + '.webp'; img.alt = TridetaMotion.alt[s[i]]; p.classList.remove('is-swap'); });
           toast.className = 'sx-toast sx-toast--' + s[3].tone + ' is-out';
           toast.innerHTML = TridetaMotion.toast(s[3]);
           void toast.offsetWidth;          // restart the enter transition
@@ -66,7 +66,7 @@ const TridetaMotion = {
       stage.addEventListener('sx:visible', () => {
         if (!warmed) {                     // fetch the other screens only once the card is seen
           warmed = true;
-          TridetaMotion.scenes.forEach(s => s.slice(0, 3).forEach(id => { const i = new Image(); i.src = TridetaMotion.base + id + '.png'; }));
+          TridetaMotion.scenes.forEach(s => s.slice(0, 3).forEach(id => { const i = new Image(); i.src = TridetaMotion.base + id + '.webp'; }));
         }
         if (!timer) timer = setInterval(next, 4200);
       });

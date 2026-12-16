@@ -25,12 +25,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"></noscript>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="/js/tailwind-config.js"></script>
+  <link rel="preload" as="image" href="/assets/trideta/admin-home.webp" fetchpriority="high">
   <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/tailwind.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://skynex.com.ng/#organization","name":"Skynex Solutions Limited","url":"https://skynex.com.ng/","logo":"https://skynex.com.ng/skynex-online.svg","email":"skynexsolutionslimited@gmail.com","address":{"@type":"PostalAddress","streetAddress":"KS Pawa Plaza, Shuaibu Dagaci St.","addressLocality":"Suleja","addressRegion":"Niger State","addressCountry":"NG"}},{"@type":"WebSite","@id":"https://skynex.com.ng/#website","url":"https://skynex.com.ng/","name":"Skynex Solutions Limited","publisher":{"@id":"https://skynex.com.ng/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://skynex.com.ng/search?q={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
 </head>
 
@@ -70,8 +72,8 @@
           <div class="sxh__art" aria-hidden="true" data-loop>
             <span class="sxh__spiral"></span><span class="sxh__wave"></span>
             <div class="sxh__blob"></div><div class="sxh__ring"></div>
-            <div class="sxh__phone sxh__phone--b"><img src="/assets/trideta/parent-home.png" alt="" width="560" height="1117" decoding="async"></div>
-            <div class="sxh__phone sxh__phone--a"><img src="/assets/trideta/admin-home.png" alt="" width="560" height="1117" fetchpriority="high" decoding="async"></div>
+            <div class="sxh__phone sxh__phone--b"><img src="/assets/trideta/parent-home.webp" alt="" width="460" height="918" decoding="async"></div>
+            <div class="sxh__phone sxh__phone--a"><img src="/assets/trideta/admin-home.webp" alt="" width="460" height="918" fetchpriority="high" decoding="async"></div>
             <div class="sx-toast"><span class="sx-toast__ic"><i class="fa-solid fa-check"></i></span><span><strong>Results published</strong><small>Basic 2 &middot; 30 report cards</small></span></div>
             <span class="sxh__coil"></span>
           </div>
@@ -132,7 +134,7 @@
               <p class="sx-body mt-3">Hover over the film to hear it. On a phone, tap the speaker.</p>
             </div>
             <div id="trideta-video-container" class="relative w-full aspect-video bg-[#0b0b0c] rounded-2xl overflow-hidden group">
-              <video id="trideta-video" class="absolute inset-0 w-full h-full object-cover" muted playsinline loop preload="none" poster="/assets/trideta-film.jpg">
+              <video id="trideta-video" class="absolute inset-0 w-full h-full object-cover" muted playsinline loop preload="none" poster="/assets/trideta-film.webp">
                 <source data-src="/assets/trideta-film.mp4" type="video/mp4">
                 Your browser does not support the video tag.
               </video>

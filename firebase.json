@@ -10,12 +10,42 @@
       "DEPLOYMENT.md",
       "supabase/**",
       "**/.*",
-      "**/node_modules/**"
+      "**/node_modules/**",
+      "tools/**"
     ],
     "rewrites": [
       {
         "source": "/portfolio/**",
         "destination": "/portfolio-project.html"
+      }
+    ],
+    "headers": [
+      {
+        "source": "/assets/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(css|js)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=3600, stale-while-revalidate=86400"
+          }
+        ]
+      },
+      {
+        "source": "**/*.@(svg|png|jpg|jpeg|webp|ico)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800"
+          }
+        ]
       }
     ]
   }
