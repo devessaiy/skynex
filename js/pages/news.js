@@ -12,14 +12,11 @@
   if (topAd) { topAd.innerHTML = Ads.unitHtml('newsListTop', { format: 'horizontal' }); Ads.push(); }
 
   list.innerHTML = Array.from({ length: 3 }, () => /*html*/`
-    <div class="bg-white dark:bg-neutral-900 border border-skynex-border dark:border-neutral-800 rounded-2xl overflow-hidden animate-pulse">
-      <div class="aspect-video bg-skynex-border/60"></div>
-      <div class="p-6 space-y-3"><div class="h-3 w-1/3 bg-skynex-border/60"></div><div class="h-5 w-4/5 bg-skynex-border/60"></div></div>
-    </div>`).join('');
+    <div class="sx-post animate-pulse"><div class="sx-post__img"></div><div class="sx-post__body space-y-3"><div class="h-3 w-1/3 rounded bg-[var(--sx-line)]"></div><div class="h-5 w-4/5 rounded bg-[var(--sx-line)]"></div></div></div>`).join('');
 
   const message = (text) => {
     list.className = '';
-    list.innerHTML = `<p class="text-center text-slate-600 dark:text-slate-400 font-light py-16">${text}</p>`;
+    list.innerHTML = `<p class="sx-body text-center py-16">${text}</p>`;
   };
 
   try {
@@ -33,21 +30,21 @@
     const cards = posts.map((p, i) => {
       const img = PublicAPI.mediaUrl('news-media', p.image_path);
       return /*html*/`
-        <a href="/news-post?id=${encodeURIComponent(p.id)}" class="group bg-white dark:bg-neutral-900 border border-skynex-border dark:border-neutral-800 rounded-2xl overflow-hidden flex flex-col hover:border-skynex-dark transition-colors">
-          <div class="aspect-video bg-skynex-gray dark:bg-neutral-950 overflow-hidden">
-            ${img ? `<img src="${UI.esc(img)}" alt="" ${i < 3 ? '' : 'loading="lazy"'} decoding="async" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500">`
-                  : `<div class="w-full h-full flex items-center justify-center text-slate-300"><i aria-hidden="true" class="fa-regular fa-newspaper text-4xl"></i></div>`}
+        <a href="/news-post?id=${encodeURIComponent(p.id)}" class="sx-post${i === 0 && posts.length > 2 ? ' sx-post--lead' : ''}" data-reveal style="--d:${(i % 3) * 0.06}s">
+          <div class="sx-post__img">
+            ${img ? `<img src="${UI.esc(img)}" alt="" ${i < 3 ? '' : 'loading="lazy"'} decoding="async">`
+                  : `<i aria-hidden="true" class="fa-regular fa-newspaper text-4xl opacity-40"></i>`}
           </div>
-          <div class="p-6 md:p-8 flex flex-col flex-1">
-            <p class="text-xs font-bold tracking-widest uppercase text-slate-600 dark:text-slate-400 mb-3">${UI.esc(PublicAPI.formatDate(p.published_at))}</p>
-            <h2 class="text-xl md:text-2xl font-bold text-skynex-dark dark:text-white tracking-tight leading-snug mb-3">${UI.esc(p.title)}</h2>
-            ${p.excerpt ? `<p class="text-slate-600 dark:text-slate-400 font-light leading-relaxed mb-6">${UI.esc(p.excerpt)}</p>` : ''}
-            <span class="mt-auto text-xs font-bold uppercase tracking-widest text-skynex-bluetext dark:text-skynex-bluelight">Read more</span>
+          <div class="sx-post__body">
+            <p class="sx-post__date">${UI.esc(PublicAPI.formatDate(p.published_at))}</p>
+            <h2 class="sx-post__title">${UI.esc(p.title)}</h2>
+            ${p.excerpt ? `<p class="sx-body mt-3">${UI.esc(p.excerpt)}</p>` : ''}
+            <span class="sx-post__more">Read more <span class="sx-arrow" aria-hidden="true">&rarr;</span></span>
           </div>
         </a>`;
     });
 
-    const adCard = Ads.ready() ? `<div class="md:col-span-2 xl:col-span-3">${Ads.unitHtml('newsInFeed', { format: 'fluid' })}</div>` : '';
+    const adCard = Ads.ready() ? `<div style="grid-column:1/-1">${Ads.unitHtml('newsInFeed', { format: 'fluid' })}</div>` : '';
     const out = [];
     cards.forEach((c, i) => {
       out.push(c);

@@ -3,8 +3,11 @@
 // ==========================================
 // Every value is escaped; descriptions are plain text (blank line = new paragraph), never raw HTML.
 // External links must be https:// and open with rel="noopener noreferrer".
+// Screenshots sit in a browser-window frame on a soft gradient (styles: ".pf-" block in css/site.css).
+// The Trideta project shows the live Trideta motion card instead, when js/features/trideta-motion.js is on the page.
 const PortfolioView = {
   BUCKET: 'portfolio-media',
+  TONES: ['blue', 'green', 'violet', 'amber'],
   esc: (v) => UI.esc(v),
 
   mediaUrl(path) {
@@ -20,60 +23,106 @@ const PortfolioView = {
   },
 
   monthYear: (d) => d ? new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }) : '',
+  year: (d) => d ? String(new Date(d + 'T00:00:00').getFullYear()) : '',
 
-  slugify: (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+  slugify: (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
     .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80),
 
   href: (p) => '/portfolio/' + encodeURIComponent(p.slug),
 
-  card(p, level = 3) {  // level: 2 on pages whose only parent heading is the page title (h1), 3 under a section heading
-    const img = PortfolioView.mediaUrl(p.featured_image_path);
+  isTrideta: (p) => /^trideta$/i.test(String(p.slug || '')) && typeof TridetaMotion !== 'undefined',
+
+  host(u) { try { return new URL(u).host.replace(/^www\./, ''); } catch (e) { return ''; } },
+
+  // Framed media: a browser window around the screenshot, on a tinted backdrop. eager: first image on the page.
+  media(p, i = 0, { eager = false, frame = true } = {}) {
     const E = PortfolioView.esc;
+    const tone = PortfolioView.TONES[i % PortfolioView.TONES.length];
+    if (PortfolioView.isTrideta(p)) return `<div class="pf-media pf-media--trideta"><div data-trideta-stage="compact"></div></div>`;
+    const img = PortfolioView.mediaUrl(p.featured_image_path);
+    const host = PortfolioView.host(PortfolioView.safeUrl(p.live_url) || '') || 'skynex.com.ng';
+    const pic = img
+      ? `<img src="${E(img)}" alt="${E(p.title)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="1600" height="1000" onerror="this.remove()">`
+      : `<span class="pf-frame__empty">${E(p.title)}</span>`;
     return /*html*/`
-      <a href="${E(PortfolioView.href(p))}" class="group block">
-        <div class="aspect-[16/10] w-full overflow-hidden bg-skynex-gray dark:bg-neutral-800 rounded-2xl">
-          ${img
-            ? `<img src="${E(img)}" alt="${E(p.title)}" loading="lazy" decoding="async" width="1600" height="1000" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" onerror="this.remove()">`
-            : `<div class="w-full h-full flex items-center justify-center text-slate-600 dark:text-slate-400 text-sm">${E(p.title)}</div>`}
-        </div>
-        <div class="pt-5">
-          <div class="flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-slate-600 dark:text-slate-400">
-            ${p.category ? `<span>${E(p.category)}</span>` : ''}
-            ${p.is_featured ? '<span class="text-skynex-bluetext dark:text-skynex-bluelight">Featured</span>' : ''}
+      <div class="pf-media pf-media--${tone}">
+        ${frame ? `<div class="pf-frame"><div class="pf-frame__bar"><i></i><i></i><i></i><span>${E(host)}</span></div><div class="pf-frame__shot">${pic}</div></div>` : pic}
+      </div>`;
+  },
+
+  // Card used by the home page "Selected work" grid and the staff preview.
+  card(p, level = 3, i = 0) {  // level: 2 on pages whose only parent heading is the page title (h1), 3 under a section heading
+    const E = PortfolioView.esc;
+    const meta = [p.category, PortfolioView.year(p.completed_on)].filter(Boolean).map(E).join(' &middot; ');
+    return /*html*/`
+      <a href="${E(PortfolioView.href(p))}" class="pf-card group" data-reveal style="--d:${(i % 2) * 0.1}s">
+        ${PortfolioView.media(p, i)}
+        <div class="pf-card__body">
+          <div>
+            ${meta || p.is_featured ? `<p class="pf-kicker">${meta}${p.is_featured ? `<span class="pf-badge">Featured</span>` : ''}</p>` : ''}
+            <h${level} class="pf-title">${E(p.title)}</h${level}>
+            <p class="sx-body mt-3">${E(p.short_description)}</p>
           </div>
-          <h${level} class="mt-2 text-2xl font-bold tracking-tight text-skynex-dark dark:text-white group-hover:underline underline-offset-4">${E(p.title)}</h${level}>
-          <p class="mt-2 text-slate-600 dark:text-slate-400 font-light leading-relaxed">${E(p.short_description)}</p>
+          <span class="pf-go" aria-hidden="true">&rarr;</span>
         </div>
       </a>`;
   },
 
+  // Case-study row for the Portfolio page: big framed media, alternating sides on wide screens.
+  row(p, i = 0, total = 1) {
+    const E = PortfolioView.esc;
+    const live = PortfolioView.safeUrl(p.live_url);
+    const tech = (p.technologies || []).slice(0, 6).map(t => `<li class="sx-chip">${E(t)}</li>`).join('');
+    const facts = [['Client', p.client_name], ['Year', PortfolioView.year(p.completed_on)], ['Category', p.category]]
+      .filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${E(v)}</dd></div>`).join('');
+    return /*html*/`
+      <article class="pf-row${i % 2 ? ' pf-row--flip' : ''}" data-reveal>
+        <a href="${E(PortfolioView.href(p))}" class="pf-row__media group" tabindex="-1" aria-hidden="true">${PortfolioView.media(p, i, { eager: i === 0 })}</a>
+        <div class="pf-row__text">
+          <p class="pf-index"><span>${String(i + 1).padStart(2, '0')}</span> / ${String(total).padStart(2, '0')}${p.is_featured ? `<span class="pf-badge">Featured</span>` : ''}</p>
+          <h2 class="pf-title pf-title--lg"><a href="${E(PortfolioView.href(p))}">${E(p.title)}</a></h2>
+          <p class="sx-lede">${E(p.short_description)}</p>
+          ${facts ? `<dl class="pf-facts">${facts}</dl>` : ''}
+          ${tech ? `<ul class="sx-chips mt-6">${tech}</ul>` : ''}
+          <div class="sx-actions">
+            <a href="${E(PortfolioView.href(p))}" class="sx-btn">View case study <span class="sx-arrow" aria-hidden="true">&rarr;</span></a>
+            ${live ? `<a href="${E(live)}" target="_blank" rel="noopener noreferrer" class="sx-btn sx-btn--ghost">Visit live <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>` : ''}
+          </div>
+        </div>
+      </article>`;
+  },
+
   detail(p) {
     const E = PortfolioView.esc;
-    const hero = PortfolioView.mediaUrl(p.featured_image_path);
     const live = PortfolioView.safeUrl(p.live_url);
     const paras = String(p.description || '').split(/\n\s*\n/).map(s => s.trim()).filter(Boolean)
-      .map(s => `<p class="text-lg text-slate-600 dark:text-slate-300 font-light leading-relaxed">${E(s).replace(/\n/g, '<br>')}</p>`).join('');
-    const meta = [
-      ['Category', p.category], ['Client', p.client_name], ['Completed', PortfolioView.monthYear(p.completed_on)]
-    ].filter(([, v]) => v).map(([k, v]) => `<div><dt class="text-xs font-bold uppercase tracking-widest text-slate-600 dark:text-slate-400">${k}</dt><dd class="mt-1 text-skynex-dark dark:text-white">${E(v)}</dd></div>`).join('');
+      .map(s => `<p>${E(s).replace(/\n/g, '<br>')}</p>`).join('');
+    const facts = [['Category', p.category], ['Client', p.client_name], ['Completed', PortfolioView.monthYear(p.completed_on)]]
+      .filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${E(v)}</dd></div>`).join('');
     const tech = (p.technologies || []).length
-      ? `<div class="mt-8"><p class="text-xs font-bold uppercase tracking-widest text-slate-600 dark:text-slate-400 mb-3">Technologies</p><ul class="flex flex-wrap gap-2">${p.technologies.map(t => `<li class="px-3 py-1 text-sm rounded-full border border-skynex-border dark:border-neutral-700 text-skynex-dark dark:text-white">${E(t)}</li>`).join('')}</ul></div>` : '';
-    const gallery = (p.gallery_paths || []).map(g => PortfolioView.mediaUrl(g)).filter(Boolean)
-      .map(u => `<img src="${E(u)}" alt="${E(p.title)} screenshot" loading="lazy" decoding="async" class="w-full h-auto rounded-2xl bg-skynex-gray dark:bg-neutral-800" onerror="this.remove()">`).join('');
+      ? `<div class="pf-detail__tech"><p class="sx-eyebrow sx-eyebrow--plain">Technologies</p><ul class="sx-chips">${p.technologies.map(t => `<li class="sx-chip">${E(t)}</li>`).join('')}</ul></div>` : '';
+    // Trideta: the motion card leads and every screenshot (featured one first) goes in the gallery.
+    const td = PortfolioView.isTrideta(p);
+    const shots = [...(td && p.featured_image_path ? [p.featured_image_path] : []), ...(p.gallery_paths || [])]
+      .map(g => PortfolioView.mediaUrl(g)).filter(Boolean);
+    const gallery = shots.map((u, i) => `<figure class="pf-shot" data-reveal style="--d:${(i % 2) * 0.08}s"><img src="${E(u)}" alt="${E(p.title)} screenshot ${i + 1}" loading="lazy" decoding="async" onerror="this.closest('figure').remove()"></figure>`).join('');
     return /*html*/`
-      <article>
-        <p class="text-xs font-bold uppercase tracking-widest text-slate-600 dark:text-slate-400">${p.category ? E(p.category) : 'Project'}</p>
-        <h1 class="mt-3 text-4xl md:text-6xl font-bold tracking-tighter text-skynex-dark dark:text-white">${E(p.title)}</h1>
-        <p class="mt-5 text-xl text-slate-600 dark:text-slate-400 font-light max-w-3xl">${E(p.short_description)}</p>
-        ${hero ? `<img src="${E(hero)}" alt="${E(p.title)}" decoding="async" fetchpriority="high" class="mt-10 w-full h-auto rounded-2xl bg-skynex-gray dark:bg-neutral-800" onerror="this.remove()">` : ''}
-        <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div class="lg:col-span-8 space-y-6">${paras}${tech}</div>
-          <aside class="lg:col-span-4">
-            ${meta ? `<dl class="space-y-5 pb-6 mb-6 border-b border-skynex-border dark:border-neutral-800">${meta}</dl>` : ''}
-            ${live ? `<a href="${E(live)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-skynex-dark text-white text-sm font-bold hover:bg-slate-800 transition-colors">Visit live project<span class="sr-only"> (opens in a new tab)</span> <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i></a>` : ''}
-          </aside>
+      <article class="pf-detail">
+        <header class="pf-detail__head">
+          <p class="sx-eyebrow">${p.category ? E(p.category) : 'Project'}</p>
+          <h1 class="sx-h1">${E(p.title)}</h1>
+          <p class="sx-lede">${E(p.short_description)}</p>
+          <div class="pf-detail__bar">
+            ${facts ? `<dl class="pf-facts pf-facts--inline">${facts}</dl>` : ''}
+            ${live ? `<a href="${E(live)}" target="_blank" rel="noopener noreferrer" class="sx-btn">Visit live project <span aria-hidden="true">&#8599;</span><span class="sr-only"> (opens in a new tab)</span></a>` : ''}
+          </div>
+        </header>
+        <div class="pf-detail__hero" data-reveal>${td || p.featured_image_path ? PortfolioView.media(p, 0, { eager: true }) : ''}</div>
+        <div class="pf-detail__body">
+          <div class="pf-prose">${paras}</div>
+          <aside>${tech}</aside>
         </div>
-        ${gallery ? `<div class="mt-14 grid grid-cols-1 md:grid-cols-2 gap-6">${gallery}</div>` : ''}
+        ${gallery ? `<section class="pf-gallery" aria-label="Screenshots">${gallery}</section>` : ''}
       </article>`;
   }
 };

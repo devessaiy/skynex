@@ -25,8 +25,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/js/tailwind-config.js"></script>
@@ -38,15 +38,27 @@
   <!-- Shared header & footer are injected by js/core/app.js (single source: js/components/layout.js + js/config.js) -->
   <div id="site-header"></div>
 
-  <main id="app-root" class="pt-20 md:pt-24 min-h-screen">
-    <div class="page-view bg-skynex-gray dark:bg-neutral-950">
-          <section class="pt-24 pb-32 border-b border-skynex-border dark:border-neutral-800 min-h-[60vh] flex items-center justify-center">
-            <div class="text-center px-6">
-              <h1 class="text-4xl md:text-5xl font-bold text-skynex-dark dark:text-white tracking-tighter mb-4">Careers</h1>
-              <p class="text-lg text-slate-600 dark:text-slate-400 font-light max-w-2xl mx-auto">Our career opportunities will be listed here soon.</p>
-            </div>
-          </section>
+  <main id="app-root" class="pt-20 md:pt-24 min-h-screen sx-page">
+    <div class="page-view">
+      <section class="sx-pagehead sx-pagehead--blob">
+        <div class="sx-wrap">
+          <div class="sx-pagehead__blob" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></div>
+          <p class="sx-eyebrow">Careers</p>
+          <h1 class="sx-h1">Build what <span class="sx-box">schools</span> use every day</h1>
+          <p class="sx-lede">Our career opportunities will be listed here soon.</p>
         </div>
+      </section>
+      <section class="sx-section sx-section--alt">
+        <div class="sx-wrap">
+          <div class="sx-grid sx-grid--3">
+            <div class="sx-card" data-reveal><span class="sx-card__spot"></span><span class="sx-card__icon"><i class="fa-solid fa-code" aria-hidden="true"></i></span><h2 class="sx-h3">Engineering</h2><p class="sx-body">Web, mobile and cloud work on client platforms and on Trideta.</p></div>
+            <div class="sx-card" data-reveal style="--d:.08s"><span class="sx-card__spot"></span><span class="sx-card__icon"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></span><h2 class="sx-h3">Systems &amp; support</h2><p class="sx-body">Hardware, networking, integration and technical support.</p></div>
+            <div class="sx-card" data-reveal style="--d:.16s"><span class="sx-card__spot"></span><span class="sx-card__icon"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i></span><h2 class="sx-h3">Creative &amp; marketing</h2><p class="sx-body">Brand, design, content and digital marketing.</p></div>
+          </div>
+          <p class="sx-body mt-10" data-reveal>No roles are open right now. Check back here, or follow our <a href="/news" class="sx-link">news</a> for announcements.</p>
+        </div>
+      </section>
+    </div>
   </main>
 
   <div id="site-footer"></div>

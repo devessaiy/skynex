@@ -5,10 +5,7 @@
   if (!grid) return;
 
   const skeleton = Array.from({ length: 3 }, () => /*html*/`
-    <div class="pb-12 sm:pb-0 sm:px-8 md:px-10 first:pl-0 last:pr-0 animate-pulse">
-      <div class="aspect-[4/5] w-full bg-skynex-border/60"></div>
-      <div class="pt-6 space-y-3"><div class="h-4 w-2/3 bg-skynex-border/60"></div><div class="h-3 w-1/2 bg-skynex-border/60"></div></div>
-    </div>`).join('');
+    <div class="sx-member animate-pulse"><div class="sx-member__photo"></div><div class="sx-member__body space-y-3"><div class="h-5 w-2/3 rounded bg-[var(--sx-line)]"></div><div class="h-3 w-1/2 rounded bg-[var(--sx-line)]"></div></div></div>`).join('');
   grid.innerHTML = skeleton;
 
   try {
@@ -17,20 +14,20 @@
 
     if (!rows.length) {
       grid.className = 'max-w-6xl mx-auto';
-      grid.innerHTML = '<p class="text-center text-slate-600 dark:text-slate-400 font-light py-16">Our leadership profiles will be published here soon.</p>';
+      grid.innerHTML = '<p class="sx-body text-center py-16">Our leadership profiles will be published here soon.</p>';
       return;
     }
-    grid.innerHTML = rows.map(m => UI.TeamCard({
+    grid.innerHTML = rows.map((m, i) => UI.TeamCard({
       name: m.full_name,
       role: m.position_title,
       description: m.bio,
       photo: PublicAPI.mediaUrl('team-photos', m.photo_path),
       linkedin: m.linkedin_url,
       instagram: m.instagram_url
-    })).join('');
+    }, i)).join('');
   } catch (err) {
     console.error('Leadership load failed:', err);
     grid.className = 'max-w-6xl mx-auto';
-    grid.innerHTML = '<p class="text-center text-slate-600 dark:text-slate-400 font-light py-16">We could not load our leadership team right now. Please refresh in a moment.</p>';
+    grid.innerHTML = '<p class="sx-body text-center py-16">We could not load our leadership team right now. Please refresh in a moment.</p>';
   }
 })();

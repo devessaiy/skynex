@@ -8,7 +8,7 @@ const UI = {
   )),
 
   DesktopNavLinks: () => AppConfig.navLinks.filter(link => !link.mobileOnly).map(link => 
-    /*html*/`<a href="${link.href}" class="nav-link text-sm font-semibold tracking-wide uppercase">${link.label}</a>`
+    /*html*/`<a href="${link.href}" class="nav-link relative">${link.label}${link.label === 'Trideta' ? '<span class="nav-badge" aria-hidden="true">App</span>' : ''}</a>`
   ).join(''),
   
   MobileNavLinks: () => AppConfig.navLinks.map(link => 
@@ -32,24 +32,22 @@ const UI = {
 
   // member: { name, role, description, photo, linkedin, instagram } -- all text is escaped, and
   // the description / social icons are simply omitted when a member has none.
-  TeamCard: (member) => {
+  TeamCard: (member, i = 0) => {
     const social = (href, icon, label) => href ? /*html*/`
-      <a href="${UI.esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${UI.esc(member.name)} on ${label}" class="w-8 h-8 rounded-full border border-skynex-border dark:border-neutral-800 flex items-center justify-center text-skynex-dark dark:text-white hover:bg-skynex-dark hover:text-white hover:border-skynex-dark transition-colors">
-        <i aria-hidden="true" class="fa-brands ${icon} text-xs"></i>
-      </a>` : '';
-    const links = social(member.linkedin, 'fa-linkedin-in', 'LinkedIn') + social(member.instagram, 'fa-instagram', 'Instagram');
+      <a href="${UI.esc(href)}" target="_blank" rel="noopener noreferrer" aria-label="${UI.esc(member.name)} on ${label}"><i aria-hidden="true" class="fa-brands ${icon} text-xs"></i></a>` : "";
+    const links = social(member.linkedin, "fa-linkedin-in", "LinkedIn") + social(member.instagram, "fa-instagram", "Instagram");
     return /*html*/`
-    <div class="pb-12 sm:pb-0 sm:px-8 md:px-10 first:pl-0 last:pr-0">
-      <div class="aspect-[4/5] w-full overflow-hidden bg-skynex-gray dark:bg-neutral-950">
-        <img src="${UI.esc(member.photo || UI._PLACEHOLDER_AVATAR)}" alt="${UI.esc(member.name)}" loading="lazy" decoding="async" width="400" height="500" class="w-full h-full object-cover">
+    <article class="sx-member" data-reveal style="--d:${(i % 3) * 0.08}s">
+      <div class="sx-member__photo">
+        <img src="${UI.esc(member.photo || UI._PLACEHOLDER_AVATAR)}" alt="${UI.esc(member.name)}" loading="lazy" decoding="async" width="400" height="500">
       </div>
-      <div class="pt-6">
-        <h2 class="text-base font-bold text-skynex-dark dark:text-white uppercase tracking-widest mb-1">${UI.esc(member.name)}</h2>
-        <p class="text-sm text-slate-600 dark:text-slate-400 font-medium mb-4">${UI.esc(member.role)}</p>
-        ${member.description ? `<p class="text-sm text-slate-600 dark:text-slate-400 font-light leading-relaxed mb-5">${UI.esc(member.description)}</p>` : ''}
-        ${links ? `<div class="flex items-center gap-3">${links}</div>` : ''}
+      <div class="sx-member__body">
+        <h2 class="sx-h3">${UI.esc(member.name)}</h2>
+        <p class="sx-member__role">${UI.esc(member.role)}</p>
+        ${member.description ? `<p class="sx-member__bio">${UI.esc(member.description)}</p>` : ""}
+        ${links ? `<div class="sx-member__social">${links}</div>` : ""}
       </div>
-    </div>`;
+    </article>`;
   },
 
   ServiceListItem: (item) => /*html*/`
@@ -68,11 +66,11 @@ const UI = {
   FooterColumn: (column) => {
     const id = 'footer-panel-' + String(column.title).toLowerCase().replace(/[^a-z0-9]+/g, '-');
     return /*html*/`
-    <div class="border-b border-slate-100 md:border-none">
+    <div class="border-b md:border-none" style="border-color:var(--sx-line)">
       <h2 class="m-0">
         <button type="button" class="footer-btn relative w-full flex justify-start items-center md:pointer-events-none py-4 md:py-0" aria-expanded="false" aria-controls="${id}">
-          <span class="text-sm font-bold text-skynex-dark dark:text-white uppercase tracking-widest md:mb-6">${column.title}</span>
-          <i class="fa-solid fa-plus absolute right-0 md:hidden text-skynex-dark dark:text-white transition-transform duration-300" aria-hidden="true"></i>
+          <span class="text-xs font-semibold uppercase tracking-[.16em] md:mb-6" style="color:var(--sx-ink-soft)">${column.title}</span>
+          <i class="fa-solid fa-plus absolute right-0 md:hidden transition-transform duration-300" aria-hidden="true"></i>
         </button>
       </h2>
       <div id="${id}" data-footer-panel class="grid grid-rows-[0fr] md:grid-rows-[1fr] transition-[grid-template-rows] duration-300">
@@ -120,7 +118,7 @@ const UI = {
   FooterLink: (link) => {
     const cls = link.accent
       ? 'text-sm font-semibold text-skynex-bluetext dark:text-skynex-bluelight hover:underline transition-all'
-      : 'text-sm text-slate-600 dark:text-slate-400 hover:text-skynex-dark dark:hover:text-white hover:underline transition-all';
+      : 'footer-link text-sm';
     const target = link.newTab ? ' target="_blank" rel="noopener noreferrer"' : '';
     const icon = link.icon ? ' <i aria-hidden="true" class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1 opacity-50"></i>' : '';
     return /*html*/`<li><a href="${link.href}"${target} class="${cls}">${link.label}${icon}</a></li>`;

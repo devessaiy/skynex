@@ -10,7 +10,7 @@ const setMeta = (sel, attr, val) => { let el = document.head.querySelector(sel);
   const notFound = (msg) => {
     const m = document.createElement('meta'); m.name = 'robots'; m.content = 'noindex'; document.head.appendChild(m);
     document.title = 'Project not found | Skynex Solutions Limited';
-    root.innerHTML = `<div class="py-16 max-w-xl"><h1 class="text-3xl font-bold tracking-tighter text-skynex-dark dark:text-white mb-4">Project not available</h1><p class="text-slate-600 dark:text-slate-400 font-light mb-8">${UI.esc(msg)}</p><a href="/portfolio" class="inline-block px-6 py-3 rounded-full bg-skynex-dark text-white text-sm font-bold">See all projects</a></div>`;
+    root.innerHTML = `<div class="py-16 max-w-xl"><h1 class="sx-h2 mb-4">Project not available</h1><p class="sx-body mb-8">${UI.esc(msg)}</p><a href="/portfolio" class="sx-btn">See all projects</a></div>`;
   };
 
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) return notFound('We could not find that project.');
@@ -22,6 +22,7 @@ const setMeta = (sel, attr, val) => { let el = document.head.querySelector(sel);
     document.title = `${p.title} | Skynex Solutions Limited`;
     const d = document.querySelector('meta[name="description"]'); if (d) d.content = p.short_description;
     root.innerHTML = PortfolioView.detail(p);
+    if (typeof TridetaMotion !== 'undefined') TridetaMotion.mount(root);
     const url = `${AppConfig.siteUrl}/portfolio/${encodeURIComponent(p.slug)}`;
     setMeta('link[rel="canonical"]', 'href', url); setMeta('meta[property="og:url"]', 'content', url);
     setMeta('meta[property="og:title"]', 'content', p.title); setMeta('meta[property="og:description"]', 'content', p.short_description);
