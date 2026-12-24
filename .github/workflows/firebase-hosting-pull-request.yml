@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
       # Write the current Leadership team and portfolio into team.html and portfolio.html so they
       # show at once. Never fails the deploy: if Supabase can't be reached, the pages load as before.
       - run: node tools/prerender.mjs
