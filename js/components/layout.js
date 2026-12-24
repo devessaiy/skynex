@@ -94,13 +94,22 @@ const Layout = {
               <a href="/sitemap" class="footer-link">Sitemap</a>
               <a href="#cookie-settings" data-cookie-settings class="footer-link">Cookie Settings</a>
             </div>
-            <div class="${AppConfig.company.social && Object.values(AppConfig.company.social).some(Boolean) ? 'flex' : 'hidden'} flex-col md:flex-row items-center justify-center gap-4 md:gap-6">
+            <div class="${AppConfig.company.social && Object.keys(AppConfig.company.social).length ? 'flex' : 'hidden'} flex-col md:flex-row items-center justify-center gap-4 md:gap-6">
               <span class="text-xs font-semibold tracking-widest uppercase" style="color:var(--sx-ink-soft)">Stay Connected</span>
               <div class="flex gap-3 justify-center">
                 ${[['linkedin','fa-linkedin-in','LinkedIn'],['x','fa-x-twitter','X'],['instagram','fa-instagram','Instagram']]
-                  .filter(([k]) => AppConfig.company.social && AppConfig.company.social[k])
-                  .map(([k, icon, label]) => `<a href="${AppConfig.company.social[k]}" target="_blank" rel="noopener noreferrer" aria-label="Skynex on ${label}" class="w-9 h-9 rounded-full border flex items-center justify-center transition-colors hover:bg-[var(--sx-ink)] hover:text-[var(--sx-canvas)]" style="border-color:var(--sx-line)"><i class="fa-brands ${icon} text-sm" aria-hidden="true"></i></a>`).join('')}
+                  .filter(([k]) => AppConfig.company.social && k in AppConfig.company.social)
+                  .map(([k, icon, label]) => {
+                    const href = AppConfig.company.social[k];
+                    const cls = 'w-9 h-9 rounded-full border flex items-center justify-center transition-colors hover:bg-[var(--sx-ink)] hover:text-[var(--sx-canvas)]';
+                    const inner = `<i class="fa-brands ${icon} text-sm" aria-hidden="true"></i>`;
+                    // No page yet: a button that shows "Please come back later" instead of a dead link.
+                    return href
+                      ? `<a href="${href}" target="_blank" rel="noopener noreferrer" aria-label="Skynex on ${label}" class="${cls}" style="border-color:var(--sx-line)">${inner}</a>`
+                      : `<button type="button" data-social-soon aria-label="Skynex on ${label}, coming soon" aria-describedby="social-soon-note" class="${cls}" style="border-color:var(--sx-line)">${inner}</button>`;
+                  }).join('')}
               </div>
+              <span id="social-soon-note" role="status" aria-live="polite" class="text-xs" style="color:var(--sx-ink-soft);min-height:1em"></span>
             </div>
           </div>
         </div>
