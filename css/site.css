@@ -926,3 +926,66 @@ body.bg-white { background-color: var(--sx-canvas); color: var(--sx-text); }
   .sx-pagehead__blob { right: calc(var(--sx-bleed) + clamp(2rem, 5vw, 4.5rem)); }
 }
 @media (max-width: 767px) { .sx-pagehead > .sx-wrap { padding-inline: 1.25rem; } .sx-pagehead > .sx-wrap::before { left: 1.25rem; } }
+
+/* =========================================================================
+   STAFF AREA, Dec 2026: the dashboards take the public website's look
+   (page banner with doodle and boxed word, pastel cards, the site's buttons,
+   fields and filter pills). Appearance only: no markup the scripts rely on changes.
+   ========================================================================= */
+.sx-staff #staff-sidebar { background: var(--sx-canvas); border-color: var(--sx-line); }
+.sx-staff-badge { display: inline-flex; align-items: center; padding: .3rem .7rem; border-radius: 999px; background: var(--sx-mint); color: var(--sx-deep); font-size: .66rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+.sx-staff-nav { border-radius: 12px; color: #2E4A44; font-weight: 500; transition: background-color .2s, color .2s; }
+.sx-staff-nav i { color: var(--sx-blob); transition: color .2s; }
+.sx-staff #staff-sidebar nav a.sx-staff-nav:not([aria-current]):hover { background: var(--sx-mint); color: var(--sx-deep); }
+.sx-staff #staff-sidebar nav a.sx-staff-nav[aria-current] { background: var(--sx-deep); color: #fff; font-weight: 600; }
+.sx-staff #staff-sidebar nav a.sx-staff-nav[aria-current] i { color: var(--sx-mint-on-dark); }
+.sx-staff-side-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; border-radius: 12px; border: 1.5px solid var(--sx-deep); background: transparent; color: var(--sx-deep); font-size: .9rem; font-weight: 600; text-decoration: none; cursor: pointer; transition: background-color .2s, color .2s; }
+.sx-staff-side-btn:hover { background: var(--sx-mint); }
+.sx-staff-side-btn--dark { background: var(--sx-deep); color: #fff; }
+.sx-staff-side-btn--dark:hover { background: #0B3D33; }
+.sx-staff-topbar { background: var(--sx-canvas); }
+.sx-staff .text-slate-600 { color: var(--sx-ink-soft); }
+
+/* Page banner, like the website's inner pages */
+.sx-staff-head { position: relative; overflow: hidden; background: var(--sx-surface); border: 1px solid var(--sx-line); border-radius: var(--sx-radius-lg); padding: clamp(1.75rem, 4vw, 3rem); margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.sx-staff-head::before { content: ''; display: block; width: 92px; height: 22px; margin-bottom: 1.1rem; background: var(--sx-doodle-wave) left center / contain no-repeat; }
+.sx-staff-head .sx-eyebrow { margin-bottom: .9rem; }
+.sx-staff-head .sx-eyebrow::before { display: none; }
+.sx-staff-head__row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem 2rem; }
+.sx-staff-head__text { max-width: 44rem; min-width: 0; }
+.sx-staff-head__title { font-size: clamp(2rem, 1.3rem + 2.4vw, 3.4rem); line-height: 1.06; margin: 0; text-wrap: balance; overflow-wrap: anywhere; }
+.sx-staff-head .sx-lede { margin-top: 1rem; font-size: 1.05rem; }
+.sx-staff-head__blob { display: none; }
+@media (min-width: 900px) {
+  .sx-staff-head--blob .sx-staff-head__text { padding-right: 11rem; }
+  .sx-staff-head__blob { display: block; position: absolute; right: clamp(1.75rem, 4vw, 3rem); top: 50%; width: 8.5rem; aspect-ratio: 1; transform: translateY(-50%); }
+  .sx-staff-head__blob::before { content: ''; position: absolute; inset: 6%; background: var(--sx-blob); border-radius: 58% 42% 52% 48% / 46% 56% 44% 54%; }
+  .sx-staff-head__blob::after { content: ''; position: absolute; inset: 0; border: 2px solid var(--sx-text); border-radius: 52% 48% 58% 42% / 54% 44% 56% 46%; }
+  .sx-staff-head__blob i { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; color: var(--sx-mint-on-dark); font-size: 2.4rem; }
+}
+
+/* Overview cards, like the website's Capabilities cards */
+.sx-staff-stats { display: grid; gap: clamp(1rem, 1.6vw, 1.5rem); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { .sx-staff-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .sx-staff-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sx-staff-stat { display: flex; flex-direction: column; }
+.sx-staff-stat__num { font-family: var(--sx-font-head); font-weight: 700; font-size: clamp(2.4rem, 2rem + 1.4vw, 3.2rem); line-height: 1; letter-spacing: -.03em; color: var(--sx-ink); margin: 0 0 .6rem; }
+.sx-staff-stat__num--text { font-size: clamp(1.3rem, 1.1rem + .6vw, 1.6rem); line-height: 1.2; text-transform: uppercase; overflow-wrap: anywhere; }
+.sx-staff-stat__label { margin: 0; font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--sx-ink-soft); }
+.sx-staff-stat__go { margin-top: 1.5rem; display: inline-flex; align-items: center; gap: .4rem; font-size: .9rem; font-weight: 600; color: var(--sx-deep); }
+.sx-staff-stat:hover .sx-arrow { transform: translateX(3px); }
+
+/* Panels and list rows: white with a hairline, lift on hover like the website's cards */
+.sx-staff #staff-main .bg-white.border.rounded-2xl { border-color: var(--sx-line); border-radius: var(--sx-radius-lg); transition: border-color .3s, box-shadow .45s var(--sx-ease), transform .45s var(--sx-ease); }
+.sx-staff #staff-main button.bg-white.border.rounded-2xl:hover { border-color: #c5d1cc; box-shadow: var(--sx-shadow-lift); transform: translateY(-2px); }
+
+/* Filter pills (Messages), fields, labels, dialogs, toasts */
+.sx-staff-tabs { max-width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+.sx-staff-label { display: block; margin-bottom: .5rem; font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--sx-ink-soft); }
+.sx-staff textarea.sx-input { resize: vertical; line-height: 1.6; }
+.sx-staff .sx-btn { font-size: .95rem; }
+.sx-btn--danger { background: #B42318; border-color: #B42318; }
+.sx-btn--danger:hover { background: #912018; box-shadow: 0 14px 28px -12px rgba(180, 35, 24, .5); }
+.sx-staff-dialog-title { margin: 0; font-family: var(--sx-font-head); font-size: 1.15rem; font-weight: 700; letter-spacing: -.015em; text-transform: uppercase; color: var(--sx-ink); }
+.sx-staff-dialog { border: 1px solid var(--sx-line); border-radius: var(--sx-radius-lg); }
+.sx-staff-toast { border-radius: 12px; }
