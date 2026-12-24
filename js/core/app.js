@@ -68,6 +68,18 @@ const AppController = {
   // Footer columns: on phones each heading is a real disclosure button (aria-expanded) and a collapsed column is
   // inert, so keyboard users never tab into links they cannot see. From md up the columns are always open and the
   // heading button is skipped by Tab.
+  // Social icons with no page yet: show a short note on click instead of going nowhere.
+  initSocialSoon: () => {
+    const note = document.getElementById('social-soon-note');
+    if (!note) return;
+    let timer;
+    document.querySelectorAll('[data-social-soon]').forEach(btn => btn.addEventListener('click', () => {
+      note.textContent = 'Please come back later';
+      clearTimeout(timer);
+      timer = setTimeout(() => { note.textContent = ''; }, 4000);
+    }));
+  },
+
   initFooterAccordion: () => {
     const desktop = window.matchMedia('(min-width: 768px)');
     const buttons = [...document.querySelectorAll('.footer-btn')];
@@ -180,6 +192,7 @@ const AppController = {
     AppController.initMotion();
     AppController.initMobileMenu();
     AppController.initFooterAccordion();
+    AppController.initSocialSoon();
     AppController.markActiveNav();
     const mainEl = document.getElementById('app-root'); if (mainEl) mainEl.setAttribute('tabindex', '-1');   // lets the skip link move focus into the page
     AppController.initCookieSettingsLink();

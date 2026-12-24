@@ -13,7 +13,8 @@ const AppConfig = {
   },
   company: {
     // Social profile URLs. '#' placeholders until the real pages exist (replace each with the full https:// URL).
-    social: { linkedin: '#', x: '#', instagram: '#' },
+    // A blank link shows the icon with a "Please come back later" note when clicked (no page yet).
+    social: { linkedin: 'https://www.linkedin.com/company/skynex-solutions-limited/', x: '', instagram: '' },
     name: 'Skynex Solutions Limited',
     rc: '9757226',
     email: 'skynexsolutionslimited@gmail.com',
