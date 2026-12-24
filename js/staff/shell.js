@@ -123,10 +123,12 @@ const Staff = {
 
   renderFrame(root, { active, perms, profile, roleName, displayName }) {
     const links = Staff.NAV.filter(i => !i.perm || perms.has(i.perm)).map(i => /*html*/`
-      <a href="${i.href}"${i.key === active ? ' aria-current="page"' : ''} class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm transition-colors ${i.key === active ? 'bg-[#DDEFE8] text-skynex-dark font-semibold' : 'text-slate-600 dark:text-slate-400 hover:bg-skynex-gray dark:hover:bg-neutral-800 hover:text-skynex-dark dark:hover:text-white font-medium'}">
+      <a href="${i.href}"${i.key === active ? ' aria-current="page"' : ''} class="sx-staff-nav flex items-center gap-3 px-4 py-3 text-sm">
         <i aria-hidden="true" class="fa-solid ${i.icon} w-5 text-center"></i>${i.label}
       </a>`).join('');
 
+    Staff._activeIcon = (Staff.NAV.find(i => i.key === active) || {}).icon || 'fa-gauge-high';
+    Staff._activeLabel = (Staff.NAV.find(i => i.key === active) || {}).label || 'Staff Portal';
     root.className = '';
     root.innerHTML = /*html*/`
       <a href="#staff-main" class="skip-link">Skip to main content</a>
@@ -136,7 +138,7 @@ const Staff = {
         <aside id="staff-sidebar" class="fixed inset-y-0 left-0 z-40 w-72 max-w-[85vw] shrink-0 lg:sticky lg:top-0 lg:h-screen bg-white dark:bg-neutral-900 border-r border-skynex-border dark:border-neutral-800 flex flex-col -translate-x-full lg:translate-x-0 transition-transform duration-300">
           <div class="h-20 px-6 flex items-center gap-3 border-b border-skynex-border dark:border-neutral-800 shrink-0">
             <span class="flex items-center gap-2">${Staff.logoHtml('h-6 w-auto')}<span class="nav-brand">Skynex</span></span>
-            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-600 dark:text-slate-400 border-l border-skynex-border dark:border-neutral-800 pl-3">Staff Portal</span>
+            <span class="sx-staff-badge">Staff Portal</span>
           </div>
           <nav aria-label="Staff sections" class="flex-1 overflow-y-auto p-4 space-y-1">${links}</nav>
           <div class="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-skynex-border dark:border-neutral-800 shrink-0 space-y-3">
@@ -148,14 +150,14 @@ const Staff = {
               </div>
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <a href="/" class="text-center text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-skynex-dark dark:hover:text-white border border-skynex-dark/30 dark:border-neutral-800 rounded-xl py-2.5 transition-colors">Website</a>
-              <button data-logout class="text-sm font-semibold text-slate-600 dark:text-slate-400 hover:text-white hover:bg-skynex-dark border border-skynex-border dark:border-neutral-800 hover:border-skynex-dark rounded-xl py-2.5 transition-colors">Log out</button>
+              <a href="/" class="sx-staff-side-btn">Website</a>
+              <button data-logout class="sx-staff-side-btn sx-staff-side-btn--dark">Log out</button>
             </div>
           </div>
         </aside>
 
         <div class="flex-1 min-w-0">
-          <header class="lg:hidden sticky top-0 z-20 h-16 px-4 flex items-center justify-between bg-[#F7F8F6] border-b border-skynex-border dark:border-neutral-800">
+          <header class="sx-staff-topbar lg:hidden sticky top-0 z-20 h-16 px-4 flex items-center justify-between border-b border-skynex-border dark:border-neutral-800">
             <button id="staff-menu-btn" type="button" aria-label="Open menu" class="p-2 text-skynex-dark dark:text-white"><i aria-hidden="true" class="fa-solid fa-bars text-xl"></i></button>
             <span class="flex items-center gap-2">${Staff.logoHtml('h-5 w-auto')}<span class="nav-brand" style="font-size:1.1rem">Skynex</span></span>
             <span class="w-9"></span>
@@ -204,25 +206,36 @@ const Staff = {
   },
 
   // ---- helpers ------------------------------------------------------------------------
-  pageHeader: (title, subtitle = '', actionHtml = '') => /*html*/`
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-      <div>
-        <h1 class="sx-staff-title text-3xl md:text-4xl font-bold text-skynex-dark dark:text-white tracking-tighter">${title}</h1>
-        ${subtitle ? `<p class="text-slate-600 dark:text-slate-400 font-light mt-2 max-w-2xl">${subtitle}</p>` : ''}
+  // Page banner in the public website's style: wave doodle, eyebrow, uppercase title with its last
+  // word boxed, lede, and the section's icon in a green blob (only when there are no action buttons).
+  pageHeader: (title, subtitle = '', actionHtml = '') => {
+    const i = String(title).lastIndexOf(' ');
+    const boxed = i > 0 ? `${title.slice(0, i)} <span class="sx-box">${title.slice(i + 1)}</span>` : `<span class="sx-box">${title}</span>`;
+    return /*html*/`
+    <header class="sx-staff-head${actionHtml ? '' : ' sx-staff-head--blob'}">
+      ${actionHtml ? '' : `<div class="sx-staff-head__blob" aria-hidden="true"><i class="fa-solid ${Staff._activeIcon || 'fa-gauge-high'}"></i></div>`}
+      <p class="sx-eyebrow">${Staff.esc(Staff._activeLabel || 'Staff Portal')}</p>
+      <div class="sx-staff-head__row">
+        <div class="sx-staff-head__text">
+          <h1 class="sx-staff-title sx-staff-head__title">${boxed}</h1>
+          ${subtitle ? `<p class="sx-lede">${subtitle}</p>` : ''}
+        </div>
+        ${actionHtml}
       </div>
-      ${actionHtml}
-    </div>`,
+    </header>`;
+  },
 
-  primaryBtn: 'inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-skynex-dark text-white text-sm font-semibold hover:bg-[#0B3D33] transition-colors disabled:opacity-50 disabled:cursor-not-allowed',
-  ghostBtn: 'inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-skynex-dark/30 dark:border-neutral-800 text-skynex-dark dark:text-white text-sm font-semibold hover:border-skynex-dark hover:bg-[#DDEFE8] transition-colors disabled:opacity-50',
-  inputCls: 'w-full border-[1.5px] border-transparent rounded-xl px-4 py-3 text-base text-skynex-dark dark:text-white focus:outline-none bg-[#F2F4F2] focus:bg-white focus:border-skynex-dark focus:ring-4 focus:ring-[#1F8A5B]/15 transition-colors',
-  labelCls: 'block text-xs font-bold uppercase tracking-widest text-skynex-bluetext dark:text-slate-400 mb-2',
+  // Same buttons, fields and labels as the public website (css/site.css).
+  primaryBtn: 'sx-btn disabled:opacity-50 disabled:cursor-not-allowed',
+  ghostBtn: 'sx-btn sx-btn--ghost disabled:opacity-50',
+  inputCls: 'sx-input',
+  labelCls: 'sx-staff-label',
 
   toast(message, type = 'success') {
     const host = document.getElementById('staff-toasts');
     if (!host) return;
     const el = document.createElement('div');
-    el.className = `pointer-events-auto max-w-md px-5 py-3 rounded-xl shadow-lg text-sm font-medium text-white ${type === 'error' ? 'bg-red-600' : 'bg-skynex-dark'}`;
+    el.className = `sx-staff-toast pointer-events-auto max-w-md px-5 py-3 shadow-lg text-sm font-medium text-white ${type === 'error' ? 'bg-red-600' : 'bg-skynex-dark'}`;
     el.textContent = message;
     host.appendChild(el);
     setTimeout(() => el.remove(), type === 'error' ? 6000 : 3500);
@@ -266,12 +279,12 @@ const Staff = {
       const wrap = document.createElement('div');
       wrap.className = 'fixed inset-0 z-[70] flex items-center justify-center px-6 bg-skynex-dark/60 backdrop-blur-sm';
       wrap.innerHTML = /*html*/`
-        <div class="w-full max-w-sm bg-white dark:bg-neutral-900 rounded-2xl p-8" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-msg">
-          <h2 id="confirm-title" class="text-lg font-bold text-skynex-dark dark:text-white tracking-tighter mb-2">${Staff.esc(title)}</h2>
+        <div class="w-full max-w-sm bg-white dark:bg-neutral-900 rounded-2xl p-8 sx-staff-dialog" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-msg">
+          <h2 id="confirm-title" class="sx-staff-dialog-title mb-2">${Staff.esc(title)}</h2>
           <p id="confirm-msg" class="text-sm text-slate-600 dark:text-slate-400 font-light mb-8">${Staff.esc(message)}</p>
           <div class="flex gap-3 justify-end">
             <button data-no class="${Staff.ghostBtn}">Cancel</button>
-            <button data-yes class="inline-flex items-center justify-center px-6 py-3 rounded-xl text-white text-sm font-semibold transition-colors ${danger ? 'bg-red-600 hover:bg-red-700' : 'bg-skynex-dark hover:bg-[#0B3D33]'}">${Staff.esc(confirmLabel)}</button>
+            <button data-yes class="sx-btn${danger ? ' sx-btn--danger' : ''}">${Staff.esc(confirmLabel)}</button>
           </div>
         </div>`;
       let release = () => {};
@@ -292,7 +305,7 @@ const Staff = {
       <div data-backdrop class="absolute inset-0 bg-skynex-dark/50"></div>
       <div class="absolute inset-y-0 right-0 w-full sm:max-w-xl bg-white dark:bg-neutral-900 shadow-2xl flex flex-col" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
         <div class="h-20 px-6 sm:px-8 flex items-center justify-between border-b border-skynex-border dark:border-neutral-800 shrink-0">
-          <h2 id="drawer-title" class="text-lg font-bold text-skynex-dark dark:text-white tracking-tighter truncate">${Staff.esc(title)}</h2>
+          <h2 id="drawer-title" class="sx-staff-dialog-title truncate">${Staff.esc(title)}</h2>
           <button data-close aria-label="Close" class="p-2 text-slate-600 dark:text-slate-400 hover:text-skynex-dark dark:hover:text-white transition-colors"><i aria-hidden="true" class="fa-solid fa-xmark text-lg"></i></button>
         </div>
         <div data-body class="flex-1 overflow-y-auto px-6 sm:px-8 py-8">${html}</div>

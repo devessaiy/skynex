@@ -11,7 +11,8 @@
 
   main.innerHTML = Staff.pageHeader('Messages', 'Enquiries submitted through the website\u2019s Contact form.');
   const tabsWrap = document.createElement('div');
-  tabsWrap.className = 'flex gap-2 mb-6 overflow-x-auto pb-1';
+  tabsWrap.className = 'pf-filters sx-staff-tabs mb-6';
+  tabsWrap.setAttribute('role', 'group'); tabsWrap.setAttribute('aria-label', 'Filter messages by status');
   main.appendChild(tabsWrap);
   const listEl = document.createElement('div');
   listEl.className = 'space-y-3';
@@ -21,7 +22,7 @@
   function renderTabs() {
     tabsWrap.innerHTML = TABS.map(([key, label]) => {
       const count = key === 'all' ? rows.length : rows.filter(r => r.status === key).length;
-      return `<button data-tab="${key}" class="shrink-0 px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${filter === key ? 'bg-skynex-dark text-white' : 'bg-white dark:bg-neutral-900 border border-skynex-border dark:border-neutral-800 text-slate-600 dark:text-slate-400 hover:border-skynex-dark'}">${label} (${count})</button>`;
+      return `<button type="button" data-tab="${key}" aria-pressed="${filter === key}" class="pf-filter shrink-0">${label} (${count})</button>`;
     }).join('');
     tabsWrap.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { filter = b.dataset.tab; renderTabs(); renderList(); }));
   }
