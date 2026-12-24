@@ -7,16 +7,17 @@
   main.innerHTML = Staff.pageHeader(`Welcome back, ${Staff.esc(displayName.split(' ')[0])}.`, `Signed in as ${Staff.esc(roleName)}.`);
 
   const cards = document.createElement('div');
-  cards.className = 'grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4';
+  cards.className = 'sx-staff-stats';
   main.appendChild(cards);
 
+  // Pastel cards like the website's Capabilities cards; the tint follows the card's kind, not its position.
+  const TINT = { '/staff/messages': 'mint', '/staff/news': 'yellow', '/staff/leadership': 'purple', '/staff/account': 'blue' };
   const card = (label, value, href, icon) => /*html*/`
-    <a href="${href}" class="block bg-white dark:bg-neutral-900 border border-skynex-border dark:border-neutral-800 rounded-2xl p-6 hover:border-skynex-dark transition-colors">
-      <div class="flex items-center justify-between mb-4">
-        <i aria-hidden="true" class="fa-solid ${icon} text-skynex-bluetext dark:text-skynex-bluelight text-lg"></i>
-      </div>
-      <p class="text-3xl font-bold text-skynex-dark dark:text-white tracking-tighter mb-1">${value}</p>
-      <p class="text-xs font-bold uppercase tracking-widest text-slate-600 dark:text-slate-400">${Staff.esc(label)}</p>
+    <a href="${href}" class="sx-card sx-card--hover sx-card--${TINT[href] || 'mint'} sx-staff-stat">
+      <span class="sx-card__icon"><i aria-hidden="true" class="fa-solid ${icon}"></i></span>
+      <p class="sx-staff-stat__num${typeof value === 'number' ? '' : ' sx-staff-stat__num--text'}">${typeof value === 'number' ? value : Staff.esc(value)}</p>
+      <p class="sx-staff-stat__label">${Staff.esc(label)}</p>
+      <span class="sx-staff-stat__go">Open <span class="sx-arrow" aria-hidden="true">&rarr;</span></span>
     </a>`;
 
   const jobs = [];
